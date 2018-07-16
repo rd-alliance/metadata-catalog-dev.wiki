@@ -58,7 +58,7 @@ It is possible to search on the following fields:
 
 In the screenshot, the latter two are hidden since at the time of writing data types and funding information had not been added to the Catalog database.
 
-TODO: Add screenshot.
+![Search form](https://raw.githubusercontent.com/wiki/rd-alliance/metadata-catalog-dev/search-form_crop.png)
 
 All the above fields autocomplete with values present in the database. If more than one field is used, the search is broadened: the search criteria are joined with a Boolean 'OR'. Within a given field it is possible to use wildcard syntax, i.e. `*` for 0 or more missing characters, `?` for one missing character. It is not possible, however, to search for more than one value at once within a given field. Again, feedback is welcome on whether to support more advanced searches.
 
