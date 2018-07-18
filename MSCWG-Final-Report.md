@@ -94,11 +94,11 @@ To make contributions to the Catalog, you must first sign in using the link in t
 
 ![Page for signing in to the Catalog](https://raw.githubusercontent.com/wiki/rd-alliance/metadata-catalog-dev/sign-in_crop.png)
 
-The preferred way of signing in is to via the RDA website.
+The preferred way of signing in is via the RDA website.
 
  1. Go to <https://rd-alliance.org/user> and sign in there.
 
- 2. On successfully signing in, you will be redirected to your profile page. In the address bar of your browser, you should see a URL like this: `https://rd-alliance.org/users/jane-doe`. The portion after `users/` (`jane-doe` in this case) is your OpenID username. Copy the whole URL.
+ 2. On successfully signing in, you will be redirected to your profile page. In the address bar of your browser, you should see a URL like this: `https://rd-alliance.org/users/jane-doe`. The final portion (`jane-doe` in this case) is your OpenID username. Copy the whole URL.
 
  3. On the Catalog ‘Sign in’ page, paste the URL into the ‘OpenID URL’ box and add `/openid` to the end, e.g. `https://rd-alliance.org/users/jane-doe/openid`.
 
@@ -107,6 +107,8 @@ The preferred way of signing in is to via the RDA website.
 The first time you do this, you will be redirected to the RDA website, where you will be asked if you want to use your credentials to log into the site. Once you have accepted, you be asked to set up your account for the Catalog. Your account details consist of your OpenID, and your name and email address. This is the minimum needed to be able to track your contributions in the database log. Since these details will be permanently attached to any edits you make, it is recommended that you do not use a personal email address.
 
 On subsequent occasions you will be redirected to the front page after signing in. You will see an additional link in the top navigation bar, ‘My Profile’, which you can follow should you wish to update your name or email address.
+
+The Catalog also has the ability to work with OpenID Connect providers, meaning you could sign in using a Google, LinkedIn or Twitter account. This ability is switched off currently in the live version to reduce the potential for spam accounts, but could be enabled if demand is sufficient.
 
 ### Adding new records
 
@@ -141,6 +143,353 @@ Some sets of fields can be repeated. You will see that one blank row is provided
 Once you have saved all your changes, you can either close the window (if it was spawned during the editing process) or select ‘Cancel’ to return to the normal Catalog page.
 
 As part of the maintenance phase for the Catalog, we have plans to make this process smoother using AJAX (Asynchronous JavaScript and XML).
+
+### Signing out
+
+You can sign back out of the Catalog at any time using the link in the top navigation bar.
+
+## Using the public API
+
+### Display one record
+
+To retrieve a record in JSON, send a GET request to a URL formed from the
+internal MSC ID: replace the initial `msc:` with the URL of the Catalog followed
+by either
+
+  - `/msc/`, in which case you have to specify JSON format in the headers, e.g.
+
+    ```bash
+    curl -H 'Accept: application/json' https://rdamsc.dcc.ac.uk/msc/m13
+    ```
+
+  - `/api/`, in which case you get JSON automatically, e.g.
+
+    ```bash
+    curl https://rdamsc.dcc.ac.uk/api/m13
+    ```
+
+The response you will get will be a JSON object that closely resembles the data
+structure used within the Catalog database itself. So, for example, a request for msc:g22 might yield:
+
+```json
+{
+  "description": "A Web-based service for searching for and visualizing chemical
+    structures. It uses data from the Protein Data Bank that has been
+    transformed to RDF.",
+  "identifiers": [
+    {
+      "id": "msc:g22",
+      "scheme": "RDA-MSCWG"
+    }
+  ],
+  "locations": [
+    {
+      "type": "website",
+      "url": "http://xpdb.nist.gov/chemblast/pdb.pl"
+    }
+  ],
+  "name": "Chem-BLAST",
+  "slug": "chem-blast"
+}
+```
+
+Unlike the HTML equivalent, it will not pull in information from related records
+in the database, so to get the full picture you will need to make multiple
+requests. We welcome feedback on whether to provide a method for retrieving a
+composite record in one go.
+
+### Search for records
+
+To perform a search of the database, and receive a list of internal MSC IDs in
+return, use something like the following:
+
+```bash
+curl -X POST -F 'title=ABCD' https://rdamsc.dcc.ac.uk/query/schemes
+curl -X POST -F 'name=University' https://rdamsc.dcc.ac.uk/query/organizations
+curl -X POST -F 'supported_scheme=msc:m13' https://rdamsc.dcc.ac.uk/query/tools
+curl -X POST -F 'input_scheme=msc:m15' -F 'output_scheme=msc:m11' https://rdamsc.dcc.ac.uk/query/mappings
+curl -X POST -F 'endorsed_scheme=msc:m46'  https://rdamsc.dcc.ac.uk/query/endorsements
+```
+
+Unless otherwise stated, if you search using more than one field, the result set
+will be broadened. In other words, it will be as if you searched using each
+field individually then combined the results.
+
+Supported queries when retrieving a list of **scheme** IDs:
+
+  * `title`: searches within the title using regular expression syntax.
+
+  * `keyword`: searches for an exact match for the given term, plus narrower and
+    broader terms, within the list of keywords. To search for more than one
+    keyword at once, separate the keywords with pipes,
+    e.g. `keyword=Astronomy|Biology`.
+
+  * `keyword_id`: works similarly to `keyword`, but accepts one or more URIs
+    from the UNESCO Vocabulary, separated by pipes. (You may notice a slight
+    difference in behaviour from `keyword` since several URIs map to the same
+    keyword.)
+
+  * `identifier`: searches for an exact match within the list of identifiers.
+    The primary use of this is to search for schemes by external identifier,
+    though it can also be used to test if an internal ID is in use.
+
+  * `funder`: searches, using Python's regular expression syntax [@python3re],
+    within the names of organizations listed as funders of the scheme.
+
+  * `funder_id`: searches for an exact match within the list of identifiers of
+    organizations listed as funders of the scheme.
+
+  * `dataType`: searches for an exact match within the list of data types.
+
+Supported queries when retrieving a list of **organization** IDs:
+
+  * `name`: searches within the name using regular expression syntax.
+
+  * `identifier`: searches for an exact match within the list of identifiers.
+    The primary use of this is to search for schemes by external identifier,
+    though it can also be used to test if an internal ID is in use.
+
+  * `type`: searches for organizations of the given type, drawn from the
+    controlled vocabulary, i.e. `standards body`, `archive`, `professional group` or `coordination group`.
+
+Supported queries when retrieving a list of **tool** IDs:
+
+  * `title`: searches within the title using regular expression syntax.
+
+  * `identifier`: searches for an exact match within the list of identifiers.
+    The primary use of this is to search for schemes by external identifier,
+    though it can also be used to test if an internal ID is in use.
+
+  * `type`: searches for tools of the given type, drawn from the controlled
+    vocabulary, i.e. `terminal (`*platform*`)`, `graphical (`*platform*`)`, `web service`, or `web application`, where *platform* is one of `Windows`, `Mac OS X`, `Linux`, `BSD`, `cross-platform` or an equivalent term for another platform.
+
+  * `supported_scheme`: searches for tools that support the given scheme,
+    expressed as an internal identifier.
+
+Supported queries when retrieving a list of **mapping** IDs:
+
+  * `identifier`: searches for an exact match within the list of identifiers.
+    The primary use of this is to search for schemes by external identifier,
+    though it can also be used to test if an internal ID is in use.
+
+  * `input_scheme`: searches for mappings from the given scheme, expressed as
+    an internal identifier. Contrary to how other fields work, the search will
+    be narrowed if you also give an `output_scheme`.
+
+  * `output_scheme`: searches for mappings to the given scheme, expressed as
+    an internal identifier. Contrary to how other fields work, the search will
+    be narrowed if you also give an `input_scheme`.
+
+Supported queries when retrieving a list of **endorsement** IDs:
+
+  * `identifier`: searches for an exact match within the list of identifiers.
+    The primary use of this is to search for schemes by external identifier,
+    though it can also be used to test if an internal ID is in use.
+
+  * `endorsed_scheme`: searches for endorsements of the given scheme,
+    expressed as an internal identifier.
+
+The response will be a JSON object, consisting of the key `ids` with an array
+as its value:
+
+```json
+{
+  "ids": [
+    "msc:m1",
+    "msc:m2"
+  ]
+}
+```
+
+### List records
+
+To get a list of all the records of a particular type, send a GET request to one
+of the following URLs:
+
+  - `https://rdamsc.dcc.ac.uk/api/m` for metadata schemes
+  - `https://rdamsc.dcc.ac.uk/api/g` for organizations
+  - `https://rdamsc.dcc.ac.uk/api/t` for tools
+  - `https://rdamsc.dcc.ac.uk/api/c` for mappings
+  - `https://rdamsc.dcc.ac.uk/api/e` for endorsements
+
+The response will be a JSON object, consisting of a key representing the type of
+record (e.g. `metadata-schemes`) with an array of objects as its value. Each
+object has two keys:
+
+  - `id`: the MSC ID of the record
+  - `slug`: a less opaque identifying string for the record, derived from the
+    title of a metadata scheme, the name of an organization, etc. This string is
+    used to generate file names when dumping the database to individual YAML
+    files.
+
+Example:
+
+```json
+{
+  "tools": [
+    {
+      "id": 1,
+      "slug": "agrimetamaker"
+    },
+    {
+      "id": 2,
+      "slug": "anz-mest-metadata-entry-and-search-tool"
+    },
+    {
+      "id": 3,
+      "slug": "avedas-converis"
+    }
+  ]
+}
+```
+
+## Using the restricted API
+
+In order to use the restricted API, you will need to have your organization or
+application registered in the user database. API accounts must have a
+name, email address and password.
+
+These accounts must be set up by an administrator, and cannot be added through
+the Web interface.
+
+You should only use the restricted API over HTTPS, otherwise your username and
+password may be at risk of interception.
+
+### Change password
+
+To change the password, use something like the following:
+
+```bash
+curl -u userid:password -X POST -H "Content-Type: application/json" -d '{"new_password": "your_new_password"}' https://rdamsc.dcc.ac.uk/api/reset-password
+```
+
+If successful , the response will be a JSON object like this:
+
+```json
+{
+  "username": "your_username",
+  "password_reset": "true"
+}
+```
+
+### Get token
+
+To receive an authorization token, use something like the following:
+
+```bash
+curl -u userid:password -X GET https://rdamsc.dcc.ac.uk/api/token
+```
+
+If authentication is successful, the response will be a JSON object, consisting
+of the key `token` and a long string as the value:
+
+```json
+{
+  "token": "the_actual_token_itself"
+}
+```
+
+The token will be valid for 600 seconds.
+
+### Create a new record
+
+To create a new record, send a POST request to one of the following URLs:
+
+  - `https://rdamsc.dcc.ac.uk/api/m` for a metadata scheme
+  - `https://rdamsc.dcc.ac.uk/api/g` for an organization
+  - `https://rdamsc.dcc.ac.uk/api/t` for a tool
+  - `https://rdamsc.dcc.ac.uk/api/c` for a mapping
+  - `https://rdamsc.dcc.ac.uk/api/e` for an endorsement
+
+The body of the request should be a JSON object representing the complete
+record; see the database documentation [@dbguide] for details. Say for example you wanted to register the following minimal record:
+
+```json
+{
+  "name": "Test group",
+  "description": "This is a test.",
+  "types": [
+    "coordination group"
+  ]
+}
+```
+
+You would do so with a request such as this:
+
+```bash
+curl -u token:anything -X POST -H 'Content-Type: application/json' -d '{"name": "Test group", "description": "This is a test.", "types": [ "coordination group" ] }' https://rdamsc.dcc.ac.uk/api/g
+```
+
+The response will be a JSON object, consisting of three keys:
+
+  - `success` indicates whether the record was created successfully;
+  - `conformance` indicates if the record was judged to be invalid, valid,
+    useful, or complete, the definitions of which are given in @dbguide;
+  - if the record was invalid, `errors` contains the reasons why the record was
+    rejected, otherwise `id` contains the MSC ID of the new record.
+
+Example of a successful response:
+
+```json
+{
+  "success": true,
+  "conformance": "valid",
+  "id": "msc:g99"
+}
+```
+
+Example of an unsuccessful response:
+
+```json
+{
+  "success": false,
+  "conformance": "invalid",
+  "errors": {
+    "locations": [
+      {
+        "type": [ "This field is required." ]
+      }
+    ]
+  }
+}
+```
+
+### Modify an existing record
+
+To modify a record, send a PUT request to `https://rdamsc.dcc.ac.uk/api/` followed
+by the MSC ID, e.g. `https://rdamsc.dcc.ac.uk/api/m1`.
+
+The body of the request should be a JSON object representing the complete
+record; see the database documentation [@dbguide] for details. Example:
+
+```bash
+curl -u token:anything -X PUT -H 'Content-Type: application/json' -d '{"name": "Test group", "description": "This is a test.", "types": [ "coordination group" ] }' https://rdamsc.dcc.ac.uk/api/g99
+```
+
+The response is the same as for ‘Create a new record’.
+
+### Delete an existing record
+
+To delete a record, send a DELETE request to `https://rdamsc.dcc.ac.uk/api/`
+followed by the MSC ID, e.g. `https://rdamsc.dcc.ac.uk/api/m1`. Example:
+
+```bash
+curl -u token:anything -X DELETE https://rdamsc.dcc.ac.uk/api/g99
+```
+
+The response will be a JSON object, consisting of three keys:
+
+  - `success` indicates whether the record was deleted successfully;
+  - `id`, containing the MSC ID of the deleted record.
+
+```json
+{
+  "success": true,
+  "id": "msc:g99"
+}
+```
+
+The ID will remain in the database as a null record, to prevent it being reused.
 
 # Developer Guide to the Catalog
 
