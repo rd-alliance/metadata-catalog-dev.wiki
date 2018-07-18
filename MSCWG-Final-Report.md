@@ -343,6 +343,51 @@ Example:
 }
 ```
 
+### List subject terms in use
+
+To get a list of all the subject terms currently in use, send a GET request to `https://rdamsc.dcc.ac.uk/api/subject-index`:
+
+```bash
+curl https://rdamsc.dcc.ac.uk/api/subject-index
+```
+
+The result will be a list of JSON objects, each of which contains two or three keys:
+
+  - `name` provides the subject keyword itself.
+  - `url` provides the URL, relative to the base URL of the Catalog, of the Web page listing matching metadata schemes.
+  - `children`, if applicable, provides a list of child keywords, similarly represented as a list of JSON objects.
+
+Example:
+
+```json
+[
+  {
+    "name": "Multidisciplinary",
+    "url": "/subject/Multidisciplinary"
+  },
+  {
+    "name": "Culture",
+    "url": "/subject/Culture",
+    "children": [
+      {
+        "name": "Cultural policy and planning",
+        "url": "/subject/Cultural+policy+and+planning",
+        "children": [
+          {
+            "name": "Cultural heritage",
+            "url": "/subject/Cultural+heritage"
+          }
+        ]
+      },
+      {
+        "name": "Population",
+        "url": "/subject/Population"
+      }
+    ]
+  }
+]
+```
+
 ## Using the restricted API
 
 In order to use the restricted API, you will need to have your organization or
@@ -492,6 +537,96 @@ The response will be a JSON object, consisting of three keys:
 The ID will remain in the database as a null record, to prevent it being reused.
 
 # Developer Guide to the Catalog
+
+If you would like to contribute to the development of the Catalog, it is
+recommended that you set up an environment where you will be able to run the
+code locally to test your changes.
+
+## Pre-requisite software
+
+The Metadata Standards Catalog is written in [Python 3], so as a first step
+this will need to be installed on your machine. You will also need quite a few
+non-standard packages, but all of them are easily available via the `pip`
+utility:
+
+  - For the actual rendering of the pages you will need [Flask], [Flask-WTF]
+    (and hence [WTForms]), and [Flask-Login].
+  - For Open ID v2.x login support, you will need [Flask-OpenID].
+  - For Open ID Connect (OAuth) support, you will need [RAuth] (and hence
+    [Requests]), and Google's [oauth2client].
+  - For API authentication, you will need [Flask-HTTPAuth] and [PassLib]
+  - For database capability, you will need [TinyDB] v3.6.0+, [tinyrecord],
+    and [RDFLib].
+  - For version control of the databases, you will need [Dulwich].
+  - To allow requests from JavaScript, you will need [Flask-CORS].
+
+[Python 3]: https://www.python.org/
+[Flask]: http://flask.pocoo.org/
+[Flask-WTF]: https://flask-wtf.readthedocs.io/
+[WTForms]: https://wtforms.readthedocs.io/
+[Flask-Login]: https://flask-login.readthedocs.io/
+[Flask-OpenID]: https://pythonhosted.org/Flask-OpenID/
+[RAuth]: https://rauth.readthedocs.io/
+[Requests]: http://docs.python-requests.org/
+[oauth2client]: https://developers.google.com/api-client-library/python/guide/aaa_oauth
+[Flask-HTTPAuth]: https://flask-httpauth.readthedocs.io/
+[PassLib]: https://passlib.readthedocs.io/
+[TinyDB]: http://tinydb.readthedocs.io/
+[tinyrecord]: https://github.com/eugene-eeo/tinyrecord
+[RDFLib]: http://rdflib.readthedocs.io/
+[Dulwich]: https://www.dulwich.io/
+[Flask-CORS]: http://flask-cors.readthedocs.io/
+
+For example, on a Debian-based Linux machine you could run commands like these:
+
+```bash
+sudo apt install python3-pip
+sudo -H pip3 install flask Flask-WTF flask-login Flask-OpenID rauth oauth2client flask-httpauth passlib tinydb tinyrecord rdflib dulwich flask-cors
+```
+
+The Catalog is compatible with Flask 0.10 (this is what `python3-flask` gives
+you in Ubuntu 16.04 LTS), but can be used with later versions.
+
+You will also need [Git] to handle the version control.
+
+[Git]: https://git-scm.com/
+
+## Installing a local instance
+
+Navigate to the folder where you want to download the code. Use Git to checkout a copy of the repository, and enter it:
+
+```bash
+git clone https://github.com/rd-alliance/metadata-catalog-dev.git
+cd metadata-catalog-dev
+```
+
+Now you need to set up a database for the Catalog to use by running the `dbctl.py` script. You can do this by running one of the following commands, depending on your operating system and Python installation:
+
+```bash
+./dbctl.py compile
+python dbctl.py compile
+python3 dbctl.py compile
+```
+
+For brevity, the remaining instructions here will assume the first form for similar commands. Do remember to convert them as necessary to the form that works.
+
+What the above command does is take the files in the `db` folder and use them to generate a database file, `instance/data/db.json`. It will also set up the `instance/data` folder as its own Git repository, so that changes can be tracked.
+
+One other thing you will probably want to do is switch the debugging feature
+back on (it is switched off in the default configuration). You can do this by
+saving a new file, `instance/keys.cfg`, with the following content:
+
+```
+DEBUG = True
+```
+
+You can now start the Catalog itself:
+
+```bash
+./serve.py
+```
+
+The feedback on the command line will tell you the URL to use in your browser. The Catalog will automatically reload when you make changes to the code.
 
 # Adoption
 
