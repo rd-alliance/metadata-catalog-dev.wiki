@@ -638,6 +638,33 @@ As mentioned above, version control is handled by [Git]. The `master` branch rep
 
 It is therefore recommended to make your changes in a different branch or a forked repository, so you can fully test your code before pushing (or making a pull request) to the `master` branch.
 
+## Folder structure
+
+The top level folder contains the following files:
+
+  - Documentation files in Markdown plain text format: `README.md` provides general information and instructions for using the API; `INSTALLATION.md` and `ADMINISTRATION.md` contain implementer guides for installing and administering the Catalog, respectively.
+
+  - The main Python 3 scripts, `serve.py` and `dbctl.py`.
+
+  - The UNESCO Thesaurus in RDF/Turtle plain text format, both in its official form, `unesco-thesaurus.ttl`, and the simplified version used by the Catalog, `simple-unesco-thesaurus.ttl`.
+
+  - Tools for migrating data from the Metadata Standards Directory to the Catalog, namely `migrate.py` and vocabulary mapping files `jacs2*.yml`.
+
+The remaining files are arranged into folders as follows:
+
+  - `config` contains a Python 3 module with the default configuration options. Sample configurations are given for production and development use. It is recommended that you override at least the `SECRET_KEY` variable in your `instance/keys.cfg` file.
+
+  - `db` contains the Catalog database in YAML form. This folder was initially populated by migrating the data files from the Metadata Standards Directory. It will be refreshed periodically with dumps from the live Catalog database.
+
+  - `github_webhook` contains a local copy of [python-github-webhook], a Python 3 module for interacting with GitHub webhooks.
+
+  - `static` contains the style sheets, Web fonts, JavaScript files and application icon served verbatim by Flask.
+
+  - `templates` contains the page templates used to generate the HTML pages. They are all written in the [Jinja2] templating language. The outer HTML page structure is in `base.html`. Macros for handling form errors are in `macros-forms.html`. The template for the index pages is in `contents.html`. All the others relate to specific pages.
+
+[python-github-webhook]: https://bloomberg.github.io/python-github-webhook/
+[Jinja2]: http://jinja.pocoo.org/
+
 ## Coding conventions
 
 The Catalog is written in Python 3. The two main scripts are `serve.py`, which is the Web application, and `dbctl.py`, which is a command-line database control tool. There is another script, `migrate.py`, which was used to migrate data from the Metadata Standards Directory, but is no longer relevant.
