@@ -559,6 +559,9 @@ utility:
     and [RDFLib].
   - For version control of the databases, you will need [Dulwich].
   - To allow requests from JavaScript, you will need [Flask-CORS].
+  - For compiling the database from and backing it up to YAML files, you will
+    need [PyYAML]; this is not used by the Web application itself, only by the
+    database control script.
 
 [Python 3]: https://www.python.org/
 [Flask]: http://flask.pocoo.org/
@@ -576,12 +579,13 @@ utility:
 [RDFLib]: http://rdflib.readthedocs.io/
 [Dulwich]: https://www.dulwich.io/
 [Flask-CORS]: http://flask-cors.readthedocs.io/
+[PyYAML]: https://pyyaml.org/
 
 For example, on a Debian-based Linux machine you could run commands like these:
 
 ```bash
 sudo apt install python3-pip
-sudo -H pip3 install flask Flask-WTF flask-login Flask-OpenID rauth oauth2client flask-httpauth passlib tinydb tinyrecord rdflib dulwich flask-cors
+sudo -H pip3 install flask Flask-WTF flask-login Flask-OpenID rauth oauth2client flask-httpauth passlib tinydb tinyrecord rdflib dulwich flask-cors pyyaml
 ```
 
 The Catalog is compatible with Flask 0.10 (this is what `python3-flask` gives
@@ -593,7 +597,7 @@ You will also need [Git] to handle the version control.
 
 ## Installing a local instance
 
-Navigate to the folder where you want to download the code. Use Git to checkout a copy of the repository, and enter it:
+Navigate to the folder where you want to download the code. Use Git to checkout a copy of the repository (or your own GitHub fork of it), and enter it:
 
 ```bash
 git clone https://github.com/rd-alliance/metadata-catalog-dev.git
@@ -627,6 +631,92 @@ You can now start the Catalog itself:
 ```
 
 The feedback on the command line will tell you the URL to use in your browser. The Catalog will automatically reload when you make changes to the code.
+
+## Version control
+
+As mentioned above, version control is handled by [Git]. The `master` branch represents the live code; when the branch is updated, the live instance is notified and pulls in the changes.
+
+It is therefore recommended to make your changes in a different branch or a forked repository, so you can fully test your code before pushing (or making a pull request) to the `master` branch.
+
+## Coding conventions
+
+The Catalog is written in Python 3. The two main scripts are `serve.py`, which is the Web application, and `dbctl.py`, which is a command-line database control tool. There is another script, `migrate.py`, which was used to migrate data from the Metadata Standards Directory, but is no longer relevant.
+
+The Python scripts are formatted according to PEP8 conventions. You can check conformance with these conventions with the [pycodestyle] (formerly `pep8`) tool. Please run it with the default settings regarding which errors and warnings are enabled/disabled and the maximum line length.
+
+[pycodestyle]: https://pycodestyle.readthedocs.io/
+
+## Application: serve.py
+
+To aid navigation through the file, sections and subsections are marked with underlined comments.
+
+  - **Dependencies:** The library import statements are grouped, with standard libraries first and non-standard ones second. Non-standard libraries should be annotated with a link to their documentation and a hint for how to install them (e.g. via `pip3`).
+
+  - **Customization:** This contains new and replacement classes required by the application:
+
+      - `JSONStorageWithGit` is, as the name suggests, a version of TinyDB's JSONStorage that triggers a Git commit after each update, and uses the standard `json` library instead of `ujson`.
+
+      - `User` is required by Flask-Login. `ApiUser` is the equivalent for API users.
+
+      - `OAuthSignIn` and its subclasses `GoogleSignIn`, `LinkedinSignIn` and `TwitterSignIn` provide the functionality for signing in via OpenID Connect.
+
+  - **Basic setup:** This section contains the global variables used by the script. The first subsection contains the key objects (the app itself, the databases, authorization handler, webhook handler). The second implements key parts of the data model, such as table names and controlled vocabularies.
+
+  - **Utility functions:** These functions and classes do not handle requests directly but are used by several request-handling functions.
+
+  - **Non-interactive pages:** These functions handle requests for non-interactive pages.
+
+      - Front page
+      - Terms of use
+      - Display (or return as JSON) a record for a metadata scheme or tool
+      - Display a per-subject list of metadata schemes
+      - Display a per-data-type list of metadata schemes
+      - Display a per-funder/maintainer/user list of metadata schemes
+      - Display the index of metadata schemes
+      - Display the list of tools
+      - Display the index of subject terms
+
+  - **Form utilities:** Most of these functions help out with the translation between the internal data representation of records and the data structure used by WTForms in the HTML forms. There is also a function for generating selection option lists from the database.
+
+  - **Interactive pages:** The HTML forms and API query equivalents are defined by classes that extend either `Form` (for read-only operations) or `FlaskForm` (for write operations).
+
+      - Search/query forms for schemes (HTML and API) and organizations, tools, mappings and endorsements (API only). This section also contains some helper functions specific to these forms and their handlers.
+
+      - User accounts. Forms and handler functions for signing in and out, and creating, editing and deleting profiles.
+
+      - API authentication routes and functions.
+
+      - Forms for editing the five different record types. The section is arranged with specialist fields and sub-forms representing repeated groups of fields first, following by the main forms themselves, followed by the route handler. There are also helper functions for ensuring consistency of data-type labels/URLs across the database, and removing duplicate error messages.
+
+      - API route handling functions for create, update and delete operations.
+
+      - API route handling functions for retrieving records, lists of records and the index of subject terms.
+
+  - **Automatic self-updating:** This contains the function that pulls changes
+    from the `master` branch on GitHub whenever commits are pushed to the code repository.
+
+The request-handling functions can be easily distinguished by the `@app.route()` decorator. The syntax for these route decorations can be found in the [Werkzeug] documentation.
+
+[Werkzeug]: http://werkzeug.pocoo.org/
+
+Regarding naming conventions, class names and WTForms validator functions use `CamelCase` while all other variables and functions use `snake_case`.
+
+## Database control: dbctl.py
+
+The structure of this file should be self-explanatory. Sections and subsections
+are marked with underlined comments.
+
+  - **Dependencies:** The library import statements are grouped, with standard libraries first and non-standard ones second. Non-standard libraries should be annotated with a link to their documentation and a hint for how to install them (e.g. via `pip3`).
+
+  - **Utility definition:** The first of these is for a class that overrides the default storage used by TinyDB. The issue is that TinyDB uses `ujson` by default if available for its speed, but `ujson` does not write JSON to disk in a consistent order. This making version control of those files highly inefficient, and the diff logs rather noisy. This class definition enforces use of the standard `json` library which can sort keys consistently.
+
+    The second definition provides a handler for serializing date objects to JSON as ISO formatted strings.
+
+  - **Initializing:** This section contains the global variables used by the script, including the definitions of the command-line argument parser and sub-parsers.
+
+  - **Operations:** In this section, each of the functions of the script is defined in turn. The names of the main functions start with a capital letter, prefixed by `db`; after the definition the function is associated with the matching subparser. If the function relies on helper functions, these are defined immediately before; the naming convention for helper functions is `snake_case`. Helper functions should also have a docstring (a triple-quoted string at the very start explaining what the function does).
+
+  - **Processing:** This contains the `main` function that runs when the script is executed.
 
 # Adoption
 
