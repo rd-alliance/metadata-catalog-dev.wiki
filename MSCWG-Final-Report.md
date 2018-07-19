@@ -1,10 +1,13 @@
 ---
 title: "RDA Metadata Standards Catalog Working Group: Final Report"
+
 author:
 - Alex Ball
 - Keith Jeffery
 - Rebecca Koskela
+
 date: 2018
+
 bibliography: MSCWG-Final-Report.bib
 ---
 
@@ -233,13 +236,15 @@ Supported queries when retrieving a list of **scheme** IDs:
     The primary use of this is to search for schemes by external identifier,
     though it can also be used to test if an internal ID is in use.
 
-  * `funder`: searches, using Python's regular expression syntax [@python3re],
+  * `funder`: searches, using [Python's regular expression][python3re] syntax,
     within the names of organizations listed as funders of the scheme.
 
   * `funder_id`: searches for an exact match within the list of identifiers of
     organizations listed as funders of the scheme.
 
   * `dataType`: searches for an exact match within the list of data types.
+
+[python3re]: https://docs.python.org/3/library/re.html
 
 Supported queries when retrieving a list of **organization** IDs:
 
@@ -447,7 +452,7 @@ To create a new record, send a POST request to one of the following URLs:
   - `https://rdamsc.dcc.ac.uk/api/e` for an endorsement
 
 The body of the request should be a JSON object representing the complete
-record; see the database documentation [@dbguide] for details. Say for example you wanted to register the following minimal record:
+record; see the [database documentation][dbguide] for details. Say for example you wanted to register the following minimal record:
 
 ```json
 {
@@ -459,6 +464,8 @@ record; see the database documentation [@dbguide] for details. Say for example y
 }
 ```
 
+[dbguide]: https://github.com/rd-alliance/metadata-catalog-dev/blob/master/db/README.md
+
 You would do so with a request such as this:
 
 ```bash
@@ -469,7 +476,7 @@ The response will be a JSON object, consisting of three keys:
 
   - `success` indicates whether the record was created successfully;
   - `conformance` indicates if the record was judged to be invalid, valid,
-    useful, or complete, the definitions of which are given in @dbguide;
+    useful, or complete, the definitions of which are given in the [database documentation][dbguide];
   - if the record was invalid, `errors` contains the reasons why the record was
     rejected, otherwise `id` contains the MSC ID of the new record.
 
@@ -505,7 +512,7 @@ To modify a record, send a PUT request to `https://rdamsc.dcc.ac.uk/api/` follow
 by the MSC ID, e.g. `https://rdamsc.dcc.ac.uk/api/m1`.
 
 The body of the request should be a JSON object representing the complete
-record; see the database documentation [@dbguide] for details. Example:
+record; see the [database documentation][dbguide] for details. Example:
 
 ```bash
 curl -u token:anything -X PUT -H 'Content-Type: application/json' -d '{"name": "Test group", "description": "This is a test.", "types": [ "coordination group" ] }' https://rdamsc.dcc.ac.uk/api/g99
