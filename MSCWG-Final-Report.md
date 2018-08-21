@@ -19,7 +19,106 @@ TODO
 
 ## Problem addressed
 
+The Metadata Standards Catalog (MSC) Working Group was the third in a series of
+activities to develop a resource supporting the discovery and use of metadata
+standards and application profiles appropriate for research data. It followed on
+from the Metadata Standards Directory Working Group, which in turn extended and
+built upon work conducted by the UK Digital Curation Centre.
+
+The problem addressed by all these activities is that all too many research
+datasets are shared without adequate metadata. There may be no documentation at
+all. The documentation may be provided only as unstructured text, rendering it
+prone to incompleteness and misinterpretation; furthermore, such documentation
+demands a level of human attention that does not scale in the context of
+data-intensive science. Where structured metadata is provided, it may be in a
+format unrecognised by the rest of the domain, or non-conformant to the
+specification it claims to follow.
+
+The consequence of this is that the value inherent in shared research datasets
+cannot be realized. High quality metadata is vital if datasets are to be
+efficiently and robustly identified, discovered, contextualized, interpreted and
+reused.
+
+In order to combat this, the mission of the Metadata Standards Catalog Working
+Group and its predecessors was to develop a catalog of metadata standards and
+profiles ensuring that researchers and research supporters would be able to
+
+ 1. discover metadata schemes suitable for particular domains and types of data;
+
+ 2. access specifications and other documentation explaining how those schemes
+    should be used;
+
+ 3. discover software tools and libraries that help to create and process
+    metadata conforming to those schemes;
+
+ 4. consult example records conforming to those schemes, either as individual
+    files or in the context of a working data repository or other service.
+
+The particular contribution of the MSC Working Group was to extend the previous
+work in various ways:
+
+  * to provide a greater level of detail than was previously collected,
+    supporting academic research into the development and history of metadata
+    standards, as well as practical implementation;
+
+  * to provide enhanced search capabilities;
+
+  * to provide an online editing interface to further reduce barriers to
+    community contributions to the catalog;
+
+  * to provide a machine-to-machine interface, allowing information from the
+    catalog to be used by (and potentially updated from) other services in the
+    e-research fabric;
+
+  * to provide a more flexible basis for further enhancements and developments.
+
+On that last point, the ultimate vision is for the MSC to be used as the
+data source, and possibly the interface, for a tool proposed by the Metadata
+Interest Group for interconverting between arbitrary standards via one or more
+metadata ‘packages’. By ‘packages’ we mean groupings of metadata elements for
+particular purposes, such as discovery, contextualization, or detailed
+connection of software to data. For clarity, please note the following:
+
+  * Each element may be a structure instead of single-valued attribute.
+
+  * There are relationships between elements including those carrying
+    referential and functional integrity.
+
+  * Elements may belong to more than one package.
+
+As well as being useful for constructing converters, the packages may form the
+basis of novel presentations of schemas and specifications for metadata
+standards within the MSC. They may also be useful for designing systems and
+considering new standards.
+
 ## Goals
+
+The Metadata Standards Catalog Working Group produced a catalog of metadata
+standards of relevance to research data. Specifically, the catalog system
+consists of the following components:
+
+  * A set of records describing metadata standards.
+
+    By ‘metadata standard’ we mean a defined metadata structure and format used
+    within a community. Some metadata standards have formal standardization
+    status but this is not necessarily an indication of quality or utilization.
+
+  * A user interface for submitting information, searching, browsing and
+    displaying standards information.
+
+  * A machine-to-machine interface (API) allowing automated tools to submit
+    information, perform queries and retrieve information from the catalog.
+
+    In this sense the catalog is ‘machine readable’. The information provided
+    through the API is structured in such a way that the recipient machine will
+    be able to process and act upon it, and in this sense the catalog is also
+    ‘machine actionable’.
+
+The code for the MSC is available from [GitHub]. The MSC itself is available
+from the [Digital Curation Centre domain][MSC].
+
+[GitHub]: https://github.com/rd-alliance/metadata-catalog-dev
+[MSC]: https://rdamsc.dcc.ac.uk/
 
 ## Developing the requirements specification
 
