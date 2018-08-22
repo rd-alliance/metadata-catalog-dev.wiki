@@ -122,7 +122,104 @@ from the [Digital Curation Centre domain][MSC].
 
 ## Developing the requirements specification
 
+Since the aim of the group was to develop a new electronic resource, it was important to begin by establishing what use cases the MSC should be addressing, and therefore what the requirements for the MSC should be.
+
+The Metadata Standards Directory Working Group had collected a set of use cases as part of its work program.[^msdwg] These were adapted into a set of [user stories] and arranged into four thematic groups:
+
+  - Properties by which to select records
+
+  - Additional properties to display
+
+  - GUI (Web page) functionality
+
+  - API functionality
+
+[user stories]: https://goo.gl/wFTwHM
+[^msdwg]: A. Ball, J. Greenberg, E. Jeffery, and R. Koskela, *RDA Metadata Standards Directory Working Group: Final Report* (Research Data Alliance, 2016), <https://rd-alliance.org/group/metadata-standards-catalog-wg/outcomes/metadata-standards-directory-wg-recommedations.html>
+
+Each user story consisted of a statement of the form, “As a *\<stakeholder>*, I would like to *\<interaction with the Catalog>*, so that *\<benefit>*”, and optionally an explanatory note. It was assigned an identifier, title and a suggested priority (must, should, could).
+
+This list was discussed at Plenaries 6 and 7, and opened out to the whole Working Group to extend and expand. The Working Group co-chairs reviewed the list in mid-2016, combining or splitting use cases as appropriate and confirming the priority each should be given. At the end of this process, a total of 26 user stories were listed.
+
+The user stories were used to develop a formal [requirements specification][reqspec], consisting of the following sections:
+
+  - System description
+
+  - Data model (in outline)
+
+  - Functional requirements:
+      + Search or browse (9 requirements)
+      + Display (10 requirements)
+      + Update (2 requirements)
+      + Compare (2 requirements)
+
+  - Non-functional requirements (4 requirements)
+
+[reqspec]: https://goo.gl/7bdSiz
+
+Again, each requirement was given a priority (must, should, could); the requirements were validated with reference to the corresponding user stories, and dependencies between the requirements were noted.
+
+These requirements were presented to the Working Group at Plenary 8 for approval.
+
 ## Developing the Catalog
+
+A source code repository was set up on [GitHub] as the central focus for developing the Catalog. Requirements from the specification were transferred into the repository's issue tracker so that progress against them could be monitored.
+
+Some efforts were made to attract funding or volunteer effort to help with developing the Catalog. In the end, the University of Bath generously donated the time of one of the co-chairs for this purpose.
+
+The first step was to devise a data model for the Catalog that could satisfy the requirements specification, while also permitting straightforward migration of information from the Metadata Standards Directory database and cohering with the set of recommended metadata elements being developed by the Metadata Interest Group. A summary of the eventual data model is provided in Tables 1 and 2.
+
+|Metadata Scheme|Tool   |Mapping   |Organization|Endorsement|
+|---------------|-------|----------|------------|-----------|
+|identifiers|identifiers|identifiers|identifiers|identifiers|
+|locations  |locations  |locations  |locations  |locations  |
+|title      |title      |           |name       |           |
+|data types |types      |           |type       |           |
+|description|description|description|           |citation   |
+|versions   |versions   |versions   |           |           |
+|keywords   |creators   |creators   |           |date issued|
+|samples    |           |           |           |date valid |
+
+: The entities of the MSC data model and their elements. {#tbl:mscdm}
+
+
+|Entity         |has...          |Entity         |
+|---------------|----------------|---------------|
+|Metadata Scheme|parent scheme   |Metadata Scheme|
+|Metadata Scheme|maintainer      |Organization   |
+|Metadata Scheme|funder          |Organization   |
+|Metadata Scheme|user            |Organization   |
+|Tool           |supported scheme|Metadata Scheme|
+|Tool           |maintainer      |Organization   |
+|Tool           |funder          |Organization   |
+|Mapping        |input scheme    |Metadata Scheme|
+|Mapping        |output scheme   |Metadata Scheme|
+|Mapping        |maintainer      |Organization   |
+|Mapping        |funder          |Organization   |
+|Endorsement    |endorsed scheme |Metadata Scheme|
+
+: Relationships between entities in the MSC data model. {#tbl:mscrel}
+
+It was decided to group all versions of the same entity under the same record, with the aim of reducing human effort in maintaining the records at the expense of some additional computational complexity. Therefore, for the entities with a “versions” element, each version listed would have a version number, a date. Where the properties of the entity varied between versions, these could be given at the version level instead of the top level.
+
+Another issue to consider was the controlled vocabulary used for domain classification. The Metadata Standards Directory had used a scheme based closely on that used by the DCC Disciplinary Metadata Catalogue, which was in turn based on the UK [Joint Academic Coding System (JACS)][jacs] with some custom high-level groupings. The Working Group co-chairs felt that it would be better to use a vocabulary was international in origin, and after examining some alternatives decided on the [UNESCO Thesaurus]. The particular advantages of this were as follows:
+
+  - It had good coverage across a wide range of academic domains.
+
+  - It had terms at approximately the same granularity as JACS, making migration from one to the other relatively straightforward.
+
+  - The terms had already been translated into various languages, potentially aiding clarity internationally.
+
+  - Being a UN product, it avoided national bias.
+
+  - It had an RDF representation, making it easy to load into the Catalog system with the hierarchy of terms intact.
+
+[jacs]: https://www.hesa.ac.uk/support/documentation/jacs/jacs3-detailed
+[UNESCO Thesaurus]: http://vocabularies.unesco.org/browser/thesaurus/en/
+
+The one adaptation made to the Thesaurus was to combine the groups, subgroups and concepts into a single hierarchy.
+
+Given that the Metadata Standards Directory was effectively using a NoSQL database, in the form of a directories of YAML files, and the Catalog data model saw version-level records nesting inside intellectual entity-level records, it made sense to continue with the NoSQL approach. A script was written, therefore, to migrate the Directory YAML files into Catalog YAML files, and then compile the Catalog YAML files into a (JSON-based) NoSQL database.
 
 # User Guide to the Catalog
 
