@@ -200,7 +200,7 @@ The first step was to devise a data model for the Catalog that could satisfy the
 
 : Relationships between entities in the MSC data model. {#tbl:mscrel}
 
-It was decided to group all versions of the same entity under the same record, with the aim of reducing human effort in maintaining the records at the expense of some additional computational complexity. Therefore, for the entities with a “versions” element, each version listed would have a version number, a date. Where the properties of the entity varied between versions, these could be given at the version level instead of the top level.
+It was decided to group all versions of the same entity under the same record, with the aim of reducing human effort in maintaining the records at the expense of some additional computational complexity. Therefore, for the entities with a “versions” element, each version listed would have a version number and a date. Where the properties of the entity varied between versions, these could be given at the version level instead of the top level.
 
 Another issue to consider was the controlled vocabulary used for domain classification. The Metadata Standards Directory had used a scheme based closely on that used by the DCC Disciplinary Metadata Catalogue, which was in turn based on the UK [Joint Academic Coding System (JACS)][jacs] with some custom high-level groupings. The Working Group co-chairs felt that it would be better to use a vocabulary was international in origin, and after examining some alternatives decided on the [UNESCO Thesaurus]. The particular advantages of this were as follows:
 
@@ -219,7 +219,23 @@ Another issue to consider was the controlled vocabulary used for domain classifi
 
 The one adaptation made to the Thesaurus was to combine the groups, subgroups and concepts into a single hierarchy.
 
-Given that the Metadata Standards Directory was effectively using a NoSQL database, in the form of a directories of YAML files, and the Catalog data model saw version-level records nesting inside intellectual entity-level records, it made sense to continue with the NoSQL approach. A script was written, therefore, to migrate the Directory YAML files into Catalog YAML files, and then compile the Catalog YAML files into a (JSON-based) NoSQL database.
+Given that the Metadata Standards Directory was effectively using a NoSQL database, in the form of four directories of YAML files, and the Catalog data model saw version-level records nesting inside intellectual entity-level records, it made sense to continue with the NoSQL approach. A script was written, therefore, to migrate the Directory YAML files into Catalog YAML files, and then compile the Catalog YAML files into a (JSON-based) NoSQL database. Only a small amount of human intervention was needed to handle cases where JACS terms did not map cleanly to the UNESCO Thesuarus.
+
+For the the development of the Catalog Web application itself, it was decided to use the [Flask](http://flask.pocoo.org/) microframework for [Python](https://www.python.org/). Flask is well suited to rapid development and is supported by a large number of plugins for specific tasks such as authentication, authorization, and form handling. The Developer Guide below lists the Flask-specific and generic Python modules chosen as dependencies.
+
+As well as the formal requirements specification, development of the Catalog was guided by the following considerations:
+
+  - To encourage as much community participation as possible, the barriers to contribution should be kept low.
+
+  - Since this implies the barrier to abuse of the system is also low, the database should be version controlled so that vandalism can be reverted and offending user accounts identified. There should also be a mechanism for blocking users.
+
+  - To reduce security risks, the Catalog should hold a minumum level of personal information about users, and should hold no user passwords, or rather, password hashes. Authentication can be delegated to existing OpenID providers such as the RDA Website.
+
+Authenticating API clients via OpenID did not turn out to be practicable, so the Catalog does handle passwords for this subset of users. Version control of the database turned out to be relatively straightforward since the database is stored on disk as JSON.
+
+The initial development of the Catalog application was completed in July 2017. Subsequent to this, development effort has concentrated on moving the Catalog into production. The DCC kindly agreed to host the catalog, and the Working Group co-chairs would like to acknowledge the assistance and support of Jimmy Angelakos and Sam Rust in setting up and maintaining the live instance.
+
+The following User Guide and Developer Guide refer to the Catalog as at the time of writing. Please check [GitHub] for the latest documentation.
 
 # User Guide to the Catalog
 
@@ -791,8 +807,7 @@ sudo apt install python3-pip
 sudo -H pip3 install flask Flask-WTF flask-login Flask-OpenID rauth oauth2client flask-httpauth passlib tinydb tinyrecord rdflib dulwich flask-cors pyyaml
 ```
 
-The Catalog is compatible with Flask 0.10 (this is what `python3-flask` gives
-you in Ubuntu 16.04 LTS), but can be used with later versions.
+The Catalog was written for Flask 0.10 but can be used with later versions.
 
 You will also need [Git] to handle the version control.
 
