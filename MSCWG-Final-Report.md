@@ -139,9 +139,13 @@ from the [Digital Curation Centre domain][MSC].
 
 ## Developing the requirements specification
 
-Since the aim of the group was to develop a new electronic resource, it was important to begin by establishing what use cases the MSC should be addressing, and therefore what the requirements for the MSC should be.
+Since the aim of the group was to develop a new electronic resource, it was
+important to begin by establishing what use cases the MSC should be addressing,
+and therefore what the requirements for the MSC should be.
 
-The Metadata Standards Directory Working Group had collected a set of use cases as part of its work program.[^msdwg] These were adapted into a set of [user stories] and arranged into four thematic groups:
+The Metadata Standards Directory Working Group had collected a set of use cases
+as part of its work program.[^msdwg] These were adapted into a set of [user
+stories] and arranged into four thematic groups:
 
   - Properties by which to select records
 
@@ -152,13 +156,23 @@ The Metadata Standards Directory Working Group had collected a set of use cases 
   - API functionality
 
 [user stories]: https://goo.gl/wFTwHM
-[^msdwg]: A. Ball, J. Greenberg, E. Jeffery, and R. Koskela, *RDA Metadata Standards Directory Working Group: Final Report* (Research Data Alliance, 2016), <https://rd-alliance.org/group/metadata-standards-catalog-wg/outcomes/metadata-standards-directory-wg-recommedations.html>
+[^msdwg]: A. Ball, J. Greenberg, E. Jeffery, and R. Koskela, *RDA Metadata
+Standards Directory Working Group: Final Report* (Research Data Alliance, 2016),
+<https://rd-alliance.org/group/metadata-standards-catalog-wg/outcomes/metadata-standards-directory-wg-recommedations.html>
 
-Each user story consisted of a statement of the form, “As a *\<stakeholder>*, I would like to *\<interaction with the Catalog>*, so that *\<benefit>*”, and optionally an explanatory note. It was assigned an identifier, title and a suggested priority (must, should, could).
+Each user story consisted of a statement of the form, “As a *\<stakeholder>*, I
+would like to *\<interaction with the Catalog>*, so that *\<benefit>*”, and
+optionally an explanatory note. It was assigned an identifier, title and a
+suggested priority (must, should, could).
 
-This list was discussed at Plenaries 6 and 7, and opened out to the whole Working Group to extend and expand. The Working Group co-chairs reviewed the list in mid-2016, combining or splitting use cases as appropriate and confirming the priority each should be given. At the end of this process, a total of 26 user stories were listed.
+This list was discussed at Plenaries 6 and 7, and opened out to the whole
+Working Group to extend and expand. The Working Group co-chairs reviewed the
+list in mid-2016, combining or splitting use cases as appropriate and confirming
+the priority each should be given. At the end of this process, a total of 26
+user stories were listed.
 
-The user stories were used to develop a formal [requirements specification][reqspec], consisting of the following sections:
+The user stories were used to develop a formal [requirements
+specification][reqspec], consisting of the following sections:
 
   - System description
 
@@ -174,17 +188,29 @@ The user stories were used to develop a formal [requirements specification][reqs
 
 [reqspec]: https://goo.gl/7bdSiz
 
-Again, each requirement was given a priority (must, should, could); the requirements were validated with reference to the corresponding user stories, and dependencies between the requirements were noted.
+Again, each requirement was given a priority (must, should, could); the
+requirements were validated with reference to the corresponding user stories,
+and dependencies between the requirements were noted.
 
-These requirements were presented to the Working Group at Plenary 8 for approval.
+These requirements were presented to the Working Group at Plenary 8 for
+approval.
 
 ## Developing the Catalog
 
-A source code repository was set up on [GitHub] as the central focus for developing the Catalog. Requirements from the specification were transferred into the repository's issue tracker so that progress against them could be monitored.
+A source code repository was set up on [GitHub] as the central focus for
+developing the Catalog. Requirements from the specification were transferred
+into the repository's issue tracker so that progress against them could be
+monitored.
 
-Some efforts were made to attract funding or volunteer effort to help with developing the Catalog. In the end, the University of Bath generously donated the time of one of the co-chairs for this purpose.
+Some efforts were made to attract funding or volunteer effort to help with
+developing the Catalog. In the end, the University of Bath generously donated
+the time of one of the co-chairs for this purpose.
 
-The first step was to devise a data model for the Catalog that could satisfy the requirements specification, while also permitting straightforward migration of information from the Metadata Standards Directory database and cohering with the set of recommended metadata elements being developed by the Metadata Interest Group. A summary of the eventual data model is provided in Tables 1 and 2.
+The first step was to devise a data model for the Catalog that could satisfy the
+requirements specification, while also permitting straightforward migration of
+information from the Metadata Standards Directory database and cohering with the
+set of recommended metadata elements being developed by the Metadata Interest
+Group. A summary of the eventual data model is provided in Tables 1 and 2.
 
 |Metadata Scheme|Tool   |Mapping   |Organization|Endorsement|
 |---------------|-------|----------|------------|-----------|
@@ -217,98 +243,172 @@ The first step was to devise a data model for the Catalog that could satisfy the
 
 : Relationships between entities in the MSC data model. {#tbl:mscrel}
 
-It was decided to group all versions of the same entity under the same record, with the aim of reducing human effort in maintaining the records at the expense of some additional computational complexity. Therefore, for the entities with a “versions” element, each version listed would have a version number and a date. Where the properties of the entity varied between versions, these could be given at the version level instead of the top level.
+It was decided to group all versions of the same entity under the same record,
+with the aim of reducing human effort in maintaining the records at the expense
+of some additional computational complexity. Therefore, for the entities with a
+“versions” element, each version listed would have a version number and a date.
+Where the properties of the entity varied between versions, these could be given
+at the version level instead of the top level.
 
-Another issue to consider was the controlled vocabulary used for domain classification. The Metadata Standards Directory had used a scheme based closely on that used by the DCC Disciplinary Metadata Catalogue, which was in turn based on the UK [Joint Academic Coding System (JACS)][jacs] with some custom high-level groupings. The Working Group co-chairs felt that it would be better to use a vocabulary was international in origin, and after examining some alternatives decided on the [UNESCO Thesaurus]. The particular advantages of this were as follows:
+Another issue to consider was the controlled vocabulary used for domain
+classification. The Metadata Standards Directory had used a scheme based closely
+on that used by the DCC Disciplinary Metadata Catalogue, which was in turn based
+on the UK [Joint Academic Coding System (JACS)][jacs] with some custom
+high-level groupings. The Working Group co-chairs felt that it would be better
+to use a vocabulary was international in origin, and after examining some
+alternatives decided on the [UNESCO Thesaurus]. The particular advantages of
+this were as follows:
 
   - It had good coverage across a wide range of academic domains.
 
-  - It had terms at approximately the same granularity as JACS, making migration from one to the other relatively straightforward.
+  - It had terms at approximately the same granularity as JACS, making migration
+    from one to the other relatively straightforward.
 
-  - The terms had already been translated into various languages, potentially aiding clarity internationally.
+  - The terms had already been translated into various languages, potentially
+    aiding clarity internationally.
 
   - Being a UN product, it avoided national bias.
 
-  - It had an RDF representation, making it easy to load into the Catalog system with the hierarchy of terms intact.
+  - It had an RDF representation, making it easy to load into the Catalog system
+    with the hierarchy of terms intact.
 
 [jacs]: https://www.hesa.ac.uk/support/documentation/jacs/jacs3-detailed
 [UNESCO Thesaurus]: http://vocabularies.unesco.org/browser/thesaurus/en/
 
-The one adaptation made to the Thesaurus was to combine the groups, subgroups and concepts into a single hierarchy.
+The one adaptation made to the Thesaurus was to combine the groups, subgroups
+and concepts into a single hierarchy.
 
-Given that the Metadata Standards Directory was effectively using a NoSQL database, in the form of four directories of YAML files, and the Catalog data model saw version-level records nesting inside intellectual entity-level records, it made sense to continue with the NoSQL approach. A script was written, therefore, to migrate the Directory YAML files into Catalog YAML files, and then compile the Catalog YAML files into a (JSON-based) NoSQL database. Only a small amount of human intervention was needed to handle cases where JACS terms did not map cleanly to the UNESCO Thesuarus.
+Given that the Metadata Standards Directory was effectively using a NoSQL
+database, in the form of four directories of YAML files, and the Catalog data
+model saw version-level records nesting inside intellectual entity-level
+records, it made sense to continue with the NoSQL approach. A script was
+written, therefore, to migrate the Directory YAML files into Catalog YAML files,
+and then compile the Catalog YAML files into a (JSON-based) NoSQL database. Only
+a small amount of human intervention was needed to handle cases where JACS terms
+did not map cleanly to the UNESCO Thesuarus.
 
-For the the development of the Catalog Web application itself, it was decided to use the [Flask](http://flask.pocoo.org/) microframework for [Python](https://www.python.org/). Flask is well suited to rapid development and is supported by a large number of plugins for specific tasks such as authentication, authorization, and form handling. The Developer Guide below lists the Flask-specific and generic Python modules chosen as dependencies.
+For the the development of the Catalog Web application itself, it was decided to
+use the [Flask](http://flask.pocoo.org/) microframework for
+[Python](https://www.python.org/). Flask is well suited to rapid development and
+is supported by a large number of plugins for specific tasks such as
+authentication, authorization, and form handling. The Developer Guide below
+lists the Flask-specific and generic Python modules chosen as dependencies.
 
-As well as the formal requirements specification, development of the Catalog was guided by the following considerations:
+As well as the formal requirements specification, development of the Catalog was
+guided by the following considerations:
 
-  - To encourage as much community participation as possible, the barriers to contribution should be kept low.
+  - To encourage as much community participation as possible, the barriers to
+    contribution should be kept low.
 
-  - Since this implies the barrier to abuse of the system is also low, the database should be version controlled so that vandalism can be reverted and offending user accounts identified. There should also be a mechanism for blocking users.
+  - Since this implies the barrier to abuse of the system is also low, the
+    database should be version controlled so that vandalism can be reverted and
+    offending user accounts identified. There should also be a mechanism for
+    blocking users.
 
-  - To reduce security risks, the Catalog should hold a minumum level of personal information about users, and should hold no user passwords, or rather, password hashes. Authentication can be delegated to existing OpenID providers such as the RDA Website.
+  - To reduce security risks, the Catalog should hold a minumum level of
+    personal information about users, and should hold no user passwords, or
+    rather, password hashes. Authentication can be delegated to existing OpenID
+    providers such as the RDA Website.
 
-Authenticating API clients via OpenID did not turn out to be practicable, so the Catalog does handle passwords for this subset of users. Version control of the database turned out to be relatively straightforward since the database is stored on disk as JSON.
+Authenticating API clients via OpenID did not turn out to be practicable, so the
+Catalog does handle passwords for this subset of users. Version control of the
+database turned out to be relatively straightforward since the database is
+stored on disk as JSON.
 
-The initial development of the Catalog application was completed in July 2017. Subsequent to this, development effort has concentrated on moving the Catalog into production. The DCC kindly agreed to host the catalog, and the Working Group co-chairs would like to acknowledge the assistance and support of Jimmy Angelakos and Sam Rust in setting up and maintaining the live instance.
+The initial development of the Catalog application was completed in July 2017.
+Subsequent to this, development effort has concentrated on moving the Catalog
+into production. The DCC kindly agreed to host the catalog, and the Working
+Group co-chairs would like to acknowledge the assistance and support of Jimmy
+Angelakos and Sam Rust in setting up and maintaining the live instance.
 
-The following User Guide and Developer Guide refer to the Catalog as at the time of writing. Please check [GitHub] for the latest documentation.
+The following User Guide and Developer Guide refer to the Catalog as at the time
+of writing. Please check [GitHub] for the latest documentation.
 
 # User Guide to the Catalog
 
 ## Consulting the Catalog
 
-It is possible to look up records for metadata standards, profiles and schemes in three ways:
+It is possible to look up records for metadata standards, profiles and schemes
+in three ways:
 
   - browsing an alphabetical, hierarchical list of schemes;
-  - browsing an alphabetical, hierarchical list of subject terms drawn from the UNESCO Thesuarus;
+  - browsing an alphabetical, hierarchical list of subject terms drawn from the
+    UNESCO Thesuarus;
   - searching.
 
-The corresponding three pages can all be reached from links on the front page. The search page is can also be reached from the navigation bar at the top of each screen.
+The corresponding three pages can all be reached from links on the front page.
+The search page is can also be reached from the navigation bar at the top of
+each screen.
 
-An alphabetical list of the metadata-related tools in the Catalog is also provided, but there is no corresponding search function. It is anticipated that most users will come to the tools via the metadata scheme records, or else can use their browser's ‘Find in page’ facility to search for tools by name on the index page, but feedback on this point is welcome.
+An alphabetical list of the metadata-related tools in the Catalog is also
+provided, but there is no corresponding search function. It is anticipated that
+most users will come to the tools via the metadata scheme records, or else can
+use their browser's ‘Find in page’ facility to search for tools by name on the
+index page, but feedback on this point is welcome.
 
 ### Browsing by scheme name
 
-The browse list for metadata schemes is arranged so that application profiles are shown below the scheme(s) on which they are based in a lower-order list. This means that the schemes listed at the top level are independently defined (i.e. not derived or adapted from another scheme), and that profiles based on multiple schemes may appear in several places.
+The browse list for metadata schemes is arranged so that application profiles
+are shown below the scheme(s) on which they are based in a lower-order list.
+This means that the schemes listed at the top level are independently defined
+(i.e. not derived or adapted from another scheme), and that profiles based on
+multiple schemes may appear in several places.
 
 ### Browsing by subject term
 
-The first term in the list is ‘Multidisciplinary’, capturing those schemes without a particular disciplinary focus. The remaining top level terms correspond to the UNESCO Thesaurus ‘groups’; these are not filtered, so following some of these links may result in an empty list of schemes.
+The first term in the list is ‘Multidisciplinary’, capturing those schemes
+without a particular disciplinary focus. The remaining top level terms
+correspond to the UNESCO Thesaurus ‘groups’; these are not filtered, so
+following some of these links may result in an empty list of schemes.
 
-The second-level terms correspond with UNESCO Thesaurus sub-groups, and lower level terms with UNESCO Thesaurus concepts. These are filtered so terms with no associated schemes are not shown.
+The second-level terms correspond with UNESCO Thesaurus sub-groups, and lower
+level terms with UNESCO Thesaurus concepts. These are filtered so terms with no
+associated schemes are not shown.
 
 ### Searching
 
 It is possible to search on the following fields:
 
   - title or name of the metadata scheme;
-  - subject keyword (i.e. group, sub-group or concept from the UNESCO Thesaurus);
+  - subject keyword (i.e. group, sub-group or concept from the UNESCO
+    Thesaurus);
   - identifier (internal or external);
   - funder;
   - data type (keyword or identifying URL).
 
-In the screenshot, the latter two are hidden since at the time of writing data types and funding information had not been added to the Catalog database.
+In the screenshot, the latter two are hidden since at the time of writing data
+types and funding information had not been added to the Catalog database.
 
 ![Search form](https://raw.githubusercontent.com/wiki/rd-alliance/metadata-catalog-dev/search-form_crop.png)
 
-All the above fields autocomplete with values present in the database. If more than one field is used, the search is broadened: the search criteria are joined with a Boolean ‘OR’. Within a given field it is possible to use wildcard syntax, i.e. `*` for 0 or more missing characters, `?` for one missing character. It is not currently possible, however, to search for more than one value at once within a given field. Again, feedback is welcome on whether to support more advanced searches.
+All the above fields autocomplete with values present in the database. If more
+than one field is used, the search is broadened: the search criteria are joined
+with a Boolean ‘OR’. Within a given field it is possible to use wildcard syntax,
+i.e. `*` for 0 or more missing characters, `?` for one missing character. It is
+not currently possible, however, to search for more than one value at once
+within a given field. Again, feedback is welcome on whether to support more
+advanced searches.
 
 ### Viewing
 
-When searching or browsing by subject, the results come back as a series of panels showing the name and description of each matching scheme. Select the name to navigate to the record.
+When searching or browsing by subject, the results come back as a series of
+panels showing the name and description of each matching scheme. Select the name
+to navigate to the record.
 
 ![Search results](https://raw.githubusercontent.com/wiki/rd-alliance/metadata-catalog-dev/search-results_crop.png)
 
-The records themselves start with the name and description of scheme, followed by the other information collected about it.
+The records themselves start with the name and description of scheme, followed
+by the other information collected about it.
 
-  - You can search for other schemes tagged with the same subject term or
-    data type by selecting the appropriate button.
+  - You can search for other schemes tagged with the same subject term or data
+    type by selecting the appropriate button.
 
   - Selecting buttons such as ‘View specification’ or ‘View website’ will take
     you off-site to the respective resource.
 
-  - You can select to name of a maintaining organization, funding body or known (corporate) user of a scheme to search for other schemes maintained, funded or used by that organization, respectively.
+  - You can select to name of a maintaining organization, funding body or known
+    (corporate) user of a scheme to search for other schemes maintained, funded
+    or used by that organization, respectively.
 
   - In the section ‘Relationships to other metadata standards’, hyperlinked
     names of standards take you to the Catalog page for that standard.
@@ -322,7 +422,8 @@ The records themselves start with the name and description of scheme, followed b
 
 ### Signing in
 
-To make contributions to the Catalog, you must first sign in using the link in the top navigation bar.
+To make contributions to the Catalog, you must first sign in using the link in
+the top navigation bar.
 
 ![Page for signing in to the Catalog](https://raw.githubusercontent.com/wiki/rd-alliance/metadata-catalog-dev/sign-in_crop.png)
 
@@ -330,25 +431,44 @@ The preferred way of signing in is via the RDA website.
 
  1. Go to <https://rd-alliance.org/user> and sign in there.
 
- 2. On successfully signing in, you will be redirected to your profile page. In the address bar of your browser, you should see a URL like this: `https://rd-alliance.org/users/jane-doe`. The final portion (`jane-doe` in this case) is your OpenID username. Copy the whole URL.
+ 2. On successfully signing in, you will be redirected to your profile page. In
+    the address bar of your browser, you should see a URL like this:
+    `https://rd-alliance.org/users/jane-doe`. The final portion (`jane-doe` in
+    this case) is your OpenID username. Copy the whole URL.
 
- 3. On the Catalog ‘Sign in’ page, paste the URL into the ‘OpenID URL’ box and add `/openid` to the end, e.g. `https://rd-alliance.org/users/jane-doe/openid`.
+ 3. On the Catalog ‘Sign in’ page, paste the URL into the ‘OpenID URL’ box and
+    add `/openid` to the end, e.g.
+    `https://rd-alliance.org/users/jane-doe/openid`.
 
  4. Select the ‘Sign in’ button.
 
-The first time you do this, you will be redirected to the RDA website, where you will be asked if you want to use your credentials to log into the site. Once you have accepted, you be asked to set up your account for the Catalog. Your account details consist of your OpenID, and your name and email address. This is the minimum needed to be able to track your contributions in the database log. Since these details will be permanently attached to any edits you make, it is recommended that you do not use a personal email address.
+The first time you do this, you will be redirected to the RDA website, where you
+will be asked if you want to use your credentials to log into the site. Once you
+have accepted, you be asked to set up your account for the Catalog. Your account
+details consist of your OpenID, and your name and email address. This is the
+minimum needed to be able to track your contributions in the database log. Since
+these details will be permanently attached to any edits you make, it is
+recommended that you do not use a personal email address.
 
-On subsequent occasions you will be redirected to the front page after signing in. You will see an additional link in the top navigation bar, ‘My Profile’, which you can follow should you wish to update your name or email address.
+On subsequent occasions you will be redirected to the front page after signing
+in. You will see an additional link in the top navigation bar, ‘My Profile’,
+which you can follow should you wish to update your name or email address.
 
-The Catalog also has the ability to work with OpenID Connect providers, meaning you could sign in using a Google, LinkedIn or Twitter account. This ability is switched off currently in the live version to reduce the potential for spam accounts, but could be enabled if demand is sufficient.
+The Catalog also has the ability to work with OpenID Connect providers, meaning
+you could sign in using a Google, LinkedIn or Twitter account. This ability is
+switched off currently in the live version to reduce the potential for spam
+accounts, but could be enabled if demand is sufficient.
 
 ### Adding new records
 
-On signing in, you will see an additional section on the front page headed ‘Make changes’.
+On signing in, you will see an additional section on the front page headed ‘Make
+changes’.
 
 ![Front page of the Catalog after signing in](https://raw.githubusercontent.com/wiki/rd-alliance/metadata-catalog-dev/front-page-user_crop.png)
 
-From here you can add new records to the database. If you have several records to add, it is most efficient do so in the following order, due to the directionality of the relationships between records:
+From here you can add new records to the database. If you have several records
+to add, it is most efficient do so in the following order, due to the
+directionality of the relationships between records:
 
  1. organizations;
  2. metadata schemes;
@@ -356,29 +476,52 @@ From here you can add new records to the database. If you have several records t
 
 ### Editing existing records
 
-To modify an existing record for a metadata scheme or related tool, navigate to the page corresponding to the record. At the end of the page, follow the link that says ‘Edit this record’.
+To modify an existing record for a metadata scheme or related tool, navigate to
+the page corresponding to the record. At the end of the page, follow the link
+that says ‘Edit this record’.
 
 ![Links added to a Catalog page to allow editing](https://raw.githubusercontent.com/wiki/rd-alliance/metadata-catalog-dev/scheme-user_crop.png)
 
-To modify the record for an organization, mapping or endorsement, first find a Catalog page (for a scheme or tool) where the entity appears. At the end of the set of links associated with it, you will find an ‘Edit record’ link. The changes you make will (of course) be reflected everywhere that entity appears in the Catalog.
+To modify the record for an organization, mapping or endorsement, first find a
+Catalog page (for a scheme or tool) where the entity appears. At the end of the
+set of links associated with it, you will find an ‘Edit record’ link. The
+changes you make will (of course) be reflected everywhere that entity appears in
+the Catalog.
 
 ### Using the editing forms
 
-The forms for editing records are largely self-explanatory. Fill in as many fields as you can following the inline instructions.
+The forms for editing records are largely self-explanatory. Fill in as many
+fields as you can following the inline instructions.
 
-If you need to link to a metadata scheme or organization that is not already in the Catalog, use the ‘Add scheme’ or ‘Add organization’ button provided to open up a new editing window and add it. You will need to reload your first editing page to see the new record.
+If you need to link to a metadata scheme or organization that is not already in
+the Catalog, use the ‘Add scheme’ or ‘Add organization’ button provided to open
+up a new editing window and add it. You will need to reload your first editing
+page to see the new record.
 
-The records for metadata schemes and tools allow you to provide more specific information for particular versions. Alongside each known version you will see a link ‘Add version-specific details’. This will open up a new window which will be very like the first, but the versions section will be missing. You should only add information to this form that is unique to this particular version; this will prevent needless repetition on the parent page.
+The records for metadata schemes and tools allow you to provide more specific
+information for particular versions. Alongside each known version you will see a
+link ‘Add version-specific details’. This will open up a new window which will
+be very like the first, but the versions section will be missing. You should
+only add information to this form that is unique to this particular version;
+this will prevent needless repetition on the parent page.
 
-Some sets of fields can be repeated. You will see that one blank row is provided at a time. If you need to add several sets of information, save your changes after adding each one, and a new row will be added after each save. For this reason, the page does not automatically close or take you back to the finished Catalog page after saving, but instead allows you to continue editing.
+Some sets of fields can be repeated. You will see that one blank row is provided
+at a time. If you need to add several sets of information, save your changes
+after adding each one, and a new row will be added after each save. For this
+reason, the page does not automatically close or take you back to the finished
+Catalog page after saving, but instead allows you to continue editing.
 
-Once you have saved all your changes, you can either close the window (if it was spawned during the editing process) or select ‘Cancel’ to return to the normal Catalog page.
+Once you have saved all your changes, you can either close the window (if it was
+spawned during the editing process) or select ‘Cancel’ to return to the normal
+Catalog page.
 
-As part of the maintenance phase for the Catalog, we have plans to make this process smoother using AJAX (Asynchronous JavaScript and XML).
+As part of the maintenance phase for the Catalog, we have plans to make this
+process smoother using AJAX (Asynchronous JavaScript and XML).
 
 ### Signing out
 
-You can sign back out of the Catalog at any time using the link in the top navigation bar.
+You can sign back out of the Catalog at any time using the link in the top
+navigation bar.
 
 ## Using the public API
 
@@ -401,7 +544,8 @@ by either
     ```
 
 The response you will get will be a JSON object that closely resembles the data
-structure used within the Catalog database itself. So, for example, a request for msc:g22 might yield:
+structure used within the Catalog database itself. So, for example, a request
+for msc:g22 might yield:
 
 ```json
 {
@@ -484,7 +628,8 @@ Supported queries when retrieving a list of **organization** IDs:
     though it can also be used to test if an internal ID is in use.
 
   * `type`: searches for organizations of the given type, drawn from the
-    controlled vocabulary, i.e. `standards body`, `archive`, `professional group` or `coordination group`.
+    controlled vocabulary, i.e. `standards body`, `archive`, `professional
+    group` or `coordination group`.
 
 Supported queries when retrieving a list of **tool** IDs:
 
@@ -495,7 +640,10 @@ Supported queries when retrieving a list of **tool** IDs:
     though it can also be used to test if an internal ID is in use.
 
   * `type`: searches for tools of the given type, drawn from the controlled
-    vocabulary, i.e. `terminal (`*platform*`)`, `graphical (`*platform*`)`, `web service`, or `web application`, where *platform* is one of `Windows`, `Mac OS X`, `Linux`, `BSD`, `cross-platform` or an equivalent term for another platform.
+    vocabulary, i.e. `terminal (`*platform*`)`, `graphical (`*platform*`)`, `web
+    service`, or `web application`, where *platform* is one of `Windows`, `Mac
+    OS X`, `Linux`, `BSD`, `cross-platform` or an equivalent term for another
+    platform.
 
   * `supported_scheme`: searches for tools that support the given scheme,
     expressed as an internal identifier.
@@ -506,9 +654,9 @@ Supported queries when retrieving a list of **mapping** IDs:
     The primary use of this is to search for schemes by external identifier,
     though it can also be used to test if an internal ID is in use.
 
-  * `input_scheme`: searches for mappings from the given scheme, expressed as
-    an internal identifier. Contrary to how other fields work, the search will
-    be narrowed if you also give an `output_scheme`.
+  * `input_scheme`: searches for mappings from the given scheme, expressed as an
+    internal identifier. Contrary to how other fields work, the search will be
+    narrowed if you also give an `output_scheme`.
 
   * `output_scheme`: searches for mappings to the given scheme, expressed as
     an internal identifier. Contrary to how other fields work, the search will
@@ -550,7 +698,8 @@ The response will be a JSON object, consisting of a key representing the type of
 record (e.g. `metadata-schemes`) with an array of objects as its value. Each
 object has two keys:
 
-  - `id`: the MSC ID of the record
+  - `id`: the MSC ID of the record.
+
   - `slug`: a less opaque identifying string for the record, derived from the
     title of a metadata scheme, the name of an organization, etc. This string is
     used to generate file names when dumping the database to individual YAML
@@ -585,11 +734,16 @@ To get a list of all the subject terms currently in use, send a GET request to `
 curl https://rdamsc.dcc.ac.uk/api/subject-index
 ```
 
-The result will be a list of JSON objects, each of which contains two or three keys:
+The result will be a list of JSON objects, each of which contains two or three
+keys:
 
   - `name` provides the subject keyword itself.
-  - `url` provides the URL, relative to the base URL of the Catalog, of the Web page listing matching metadata schemes.
-  - `children`, if applicable, provides a list of child keywords, similarly represented as a list of JSON objects.
+
+  - `url` provides the URL, relative to the base URL of the Catalog, of the Web
+    page listing matching metadata schemes.
+
+  - `children`, if applicable, provides a list of child keywords, similarly
+    represented as a list of JSON objects.
 
 Example:
 
@@ -681,7 +835,8 @@ To create a new record, send a POST request to one of the following URLs:
   - `https://rdamsc.dcc.ac.uk/api/e` for an endorsement
 
 The body of the request should be a JSON object representing the complete
-record; see the [database documentation][dbguide] for details. Say for example you wanted to register the following minimal record:
+record; see the [database documentation][dbguide] for details. Say for example
+you wanted to register the following minimal record:
 
 ```json
 {
@@ -703,10 +858,13 @@ curl -u token:anything -X POST -H 'Content-Type: application/json' -d '{"name": 
 
 The response will be a JSON object, consisting of three keys:
 
-  - `success` indicates whether the record was created successfully;
+  - `success` indicates whether the record was created successfully.
+
   - `conformance` indicates if the record was judged to be invalid, valid,
-    useful, or complete, the definitions of which are given in the [database documentation][dbguide];
-  - if the record was invalid, `errors` contains the reasons why the record was
+    useful, or complete, the definitions of which are given in the [database
+    documentation][dbguide].
+
+  - If the record was invalid, `errors` contains the reasons why the record was
     rejected, otherwise `id` contains the MSC ID of the new record.
 
 Example of a successful response:
@@ -737,8 +895,8 @@ Example of an unsuccessful response:
 
 ### Modify an existing record
 
-To modify a record, send a PUT request to `https://rdamsc.dcc.ac.uk/api/` followed
-by the MSC ID, e.g. `https://rdamsc.dcc.ac.uk/api/m1`.
+To modify a record, send a PUT request to `https://rdamsc.dcc.ac.uk/api/`
+followed by the MSC ID, e.g. `https://rdamsc.dcc.ac.uk/api/m1`.
 
 The body of the request should be a JSON object representing the complete
 record; see the [database documentation][dbguide] for details. Example:
@@ -758,10 +916,11 @@ followed by the MSC ID, e.g. `https://rdamsc.dcc.ac.uk/api/m1`. Example:
 curl -u token:anything -X DELETE https://rdamsc.dcc.ac.uk/api/g99
 ```
 
-The response will be a JSON object, consisting of three keys:
+The response will be a JSON object, consisting of two keys:
 
-  - `success` indicates whether the record was deleted successfully;
-  - `id`, containing the MSC ID of the deleted record.
+  - `success` indicates whether the record was deleted successfully.
+
+  - `id` contains the MSC ID of the deleted record.
 
 ```json
 {
@@ -787,14 +946,21 @@ utility:
 
   - For the actual rendering of the pages you will need [Flask], [Flask-WTF]
     (and hence [WTForms]), and [Flask-Login].
+
   - For Open ID v2.x login support, you will need [Flask-OpenID].
+
   - For Open ID Connect (OAuth) support, you will need [RAuth] (and hence
     [Requests]), and Google's [oauth2client].
+
   - For API authentication, you will need [Flask-HTTPAuth] and [PassLib]
+
   - For database capability, you will need [TinyDB] v3.6.0+, [tinyrecord],
     and [RDFLib].
+
   - For version control of the databases, you will need [Dulwich].
+
   - To allow requests from JavaScript, you will need [Flask-CORS].
+
   - For compiling the database from and backing it up to YAML files, you will
     need [PyYAML]; this is not used by the Web application itself, only by the
     database control script.
@@ -832,14 +998,17 @@ You will also need [Git] to handle the version control.
 
 ## Installing a local instance
 
-Navigate to the folder where you want to download the code. Use Git to checkout a copy of the repository (or your own GitHub fork of it), and enter it:
+Navigate to the folder where you want to download the code. Use Git to checkout
+a copy of the repository (or your own GitHub fork of it), and enter it:
 
 ```bash
 git clone https://github.com/rd-alliance/metadata-catalog-dev.git
 cd metadata-catalog-dev
 ```
 
-Now you need to set up a database for the Catalog to use by running the `dbctl.py` script. You can do this by running one of the following commands, depending on your operating system and Python installation:
+Now you need to set up a database for the Catalog to use by running the
+`dbctl.py` script. You can do this by running one of the following commands,
+depending on your operating system and Python installation:
 
 ```bash
 ./dbctl.py compile
@@ -847,9 +1016,14 @@ python dbctl.py compile
 python3 dbctl.py compile
 ```
 
-For brevity, the remaining instructions here will assume the first form for similar commands. Do remember to convert them as necessary to the form that works.
+For brevity, the remaining instructions here will assume the first form for
+similar commands. Do remember to convert them as necessary to the form that
+works.
 
-What the above command does is take the files in the `db` folder and use them to generate a database file, `instance/data/db.json`. It will also set up the `instance/data` folder as its own Git repository, so that changes can be tracked.
+What the above command does is take the files in the `db` folder and use them to
+generate a database file, `instance/data/db.json`. It will also set up the
+`instance/data` folder as its own Git repository, so that changes can be
+tracked.
 
 One other thing you will probably want to do is switch the debugging feature
 back on (it is switched off in the default configuration). You can do this by
@@ -865,37 +1039,59 @@ You can now start the Catalog itself:
 ./serve.py
 ```
 
-The feedback on the command line will tell you the URL to use in your browser. The Catalog will automatically reload when you make changes to the code.
+The feedback on the command line will tell you the URL to use in your browser.
+The Catalog will automatically reload when you make changes to the code.
 
 ## Version control
 
-As mentioned above, version control is handled by [Git]. The `master` branch represents the live code; when the branch is updated, the live instance is notified and pulls in the changes.
+As mentioned above, version control is handled by [Git]. The `master` branch
+represents the live code; when the branch is updated, the live instance is
+notified and pulls in the changes.
 
-It is therefore recommended to make your changes in a different branch or a forked repository, so you can fully test your code before pushing (or making a pull request) to the `master` branch.
+It is therefore recommended to make your changes in a different branch or a
+forked repository, so you can fully test your code before pushing (or making a
+pull request) to the `master` branch.
 
 ## Folder structure
 
 The top level folder contains the following files:
 
-  - Documentation files in Markdown plain text format: `README.md` provides general information and instructions for using the API; `INSTALLATION.md` and `ADMINISTRATION.md` contain implementer guides for installing and administering the Catalog, respectively.
+  - Documentation files in Markdown plain text format: `README.md` provides
+    general information and instructions for using the API; `INSTALLATION.md`
+    and `ADMINISTRATION.md` contain implementer guides for installing and
+    administering the Catalog, respectively.
 
   - The main Python 3 scripts, `serve.py` and `dbctl.py`.
 
-  - The UNESCO Thesaurus in RDF/Turtle plain text format, both in its official form, `unesco-thesaurus.ttl`, and the simplified version used by the Catalog, `simple-unesco-thesaurus.ttl`.
+  - The UNESCO Thesaurus in RDF/Turtle plain text format, both in its official
+    form, `unesco-thesaurus.ttl`, and the simplified version used by the
+    Catalog, `simple-unesco-thesaurus.ttl`.
 
-  - Tools for migrating data from the Metadata Standards Directory to the Catalog, namely `migrate.py` and vocabulary mapping files `jacs2*.yml`.
+  - Tools for migrating data from the Metadata Standards Directory to the
+    Catalog, namely `migrate.py` and vocabulary mapping files `jacs2*.yml`.
 
 The remaining files are arranged into folders as follows:
 
-  - `config` contains a Python 3 module with the default configuration options. Sample configurations are given for production and development use. It is recommended that you override at least the `SECRET_KEY` variable in your `instance/keys.cfg` file.
+  - `config` contains a Python 3 module with the default configuration options.
+    Sample configurations are given for production and development use. It is
+    recommended that you override at least the `SECRET_KEY` variable in your
+    `instance/keys.cfg` file.
 
-  - `db` contains the Catalog database in YAML form. This folder was initially populated by migrating the data files from the Metadata Standards Directory. It will be refreshed periodically with dumps from the live Catalog database.
+  - `db` contains the Catalog database in YAML form. This folder was initially
+    populated by migrating the data files from the Metadata Standards Directory.
+    It will be refreshed periodically with dumps from the live Catalog database.
 
-  - `github_webhook` contains a local copy of [python-github-webhook], a Python 3 module for interacting with GitHub webhooks.
+  - `github_webhook` contains a local copy of [python-github-webhook], a Python
+    3 module for interacting with GitHub webhooks.
 
-  - `static` contains the style sheets, Web fonts, JavaScript files and application icon served verbatim by Flask.
+  - `static` contains the style sheets, Web fonts, JavaScript files and
+    application icon served verbatim by Flask.
 
-  - `templates` contains the page templates used to generate the HTML pages. They are all written in the [Jinja2] templating language. The outer HTML page structure is in `base.html`. Macros for handling form errors are in `macros-forms.html`. The template for the index pages is in `contents.html`. All the others relate to specific pages.
+  - `templates` contains the page templates used to generate the HTML pages.
+    They are all written in the [Jinja2] templating language. The outer HTML
+    page structure is in `base.html`. Macros for handling form errors are in
+    `macros-forms.html`. The template for the index pages is in `contents.html`.
+    All the others relate to specific pages.
 
 [python-github-webhook]: https://bloomberg.github.io/python-github-webhook/
 [Jinja2]: http://jinja.pocoo.org/
@@ -910,23 +1106,39 @@ The Python scripts are formatted according to PEP8 conventions. You can check co
 
 ## Application: serve.py
 
-To aid navigation through the file, sections and subsections are marked with underlined comments.
+To aid navigation through the file, sections and subsections are marked with
+underlined comments.
 
-  - **Dependencies:** The library import statements are grouped, with standard libraries first and non-standard ones second. Non-standard libraries should be annotated with a link to their documentation and a hint for how to install them (e.g. via `pip3`).
+  - **Dependencies:** The library import statements are grouped, with standard
+    libraries first and non-standard ones second. Non-standard libraries should
+    be annotated with a link to their documentation and a hint for how to
+    install them (e.g. via `pip3`).
 
-  - **Customization:** This contains new and replacement classes required by the application:
+  - **Customization:** This contains new and replacement classes required by the
+    application:
 
-      - `JSONStorageWithGit` is, as the name suggests, a version of TinyDB's JSONStorage that triggers a Git commit after each update, and uses the standard `json` library instead of `ujson`.
+      - `JSONStorageWithGit` is, as the name suggests, a version of TinyDB's
+        JSONStorage that triggers a Git commit after each update, and uses the
+        standard `json` library instead of `ujson`.
 
-      - `User` is required by Flask-Login. `ApiUser` is the equivalent for API users.
+      - `User` is required by Flask-Login. `ApiUser` is the equivalent for API
+        users.
 
-      - `OAuthSignIn` and its subclasses `GoogleSignIn`, `LinkedinSignIn` and `TwitterSignIn` provide the functionality for signing in via OpenID Connect.
+      - `OAuthSignIn` and its subclasses `GoogleSignIn`, `LinkedinSignIn` and
+        `TwitterSignIn` provide the functionality for signing in via OpenID
+        Connect.
 
-  - **Basic setup:** This section contains the global variables used by the script. The first subsection contains the key objects (the app itself, the databases, authorization handler, webhook handler). The second implements key parts of the data model, such as table names and controlled vocabularies.
+  - **Basic setup:** This section contains the global variables used by the
+    script. The first subsection contains the key objects (the app itself, the
+    databases, authorization handler, webhook handler). The second implements
+    key parts of the data model, such as table names and controlled
+    vocabularies.
 
-  - **Utility functions:** These functions and classes do not handle requests directly but are used by several request-handling functions.
+  - **Utility functions:** These functions and classes do not handle requests
+    directly but are used by several request-handling functions.
 
-  - **Non-interactive pages:** These functions handle requests for non-interactive pages.
+  - **Non-interactive pages:** These functions handle requests for
+    non-interactive pages.
 
       - Front page
       - Terms of use
@@ -938,47 +1150,83 @@ To aid navigation through the file, sections and subsections are marked with und
       - Display the list of tools
       - Display the index of subject terms
 
-  - **Form utilities:** Most of these functions help out with the translation between the internal data representation of records and the data structure used by WTForms in the HTML forms. There is also a function for generating selection option lists from the database.
+  - **Form utilities:** Most of these functions help out with the translation
+    between the internal data representation of records and the data structure
+    used by WTForms in the HTML forms. There is also a function for generating
+    selection option lists from the database.
 
-  - **Interactive pages:** The HTML forms and API query equivalents are defined by classes that extend either `Form` (for read-only operations) or `FlaskForm` (for write operations).
+  - **Interactive pages:** The HTML forms and API query equivalents are defined
+    by classes that extend either `Form` (for read-only operations) or
+    `FlaskForm` (for write operations).
 
-      - Search/query forms for schemes (HTML and API) and organizations, tools, mappings and endorsements (API only). This section also contains some helper functions specific to these forms and their handlers.
+      - Search/query forms for schemes (HTML and API) and organizations, tools,
+        mappings and endorsements (API only). This section also contains some
+        helper functions specific to these forms and their handlers.
 
-      - User accounts. Forms and handler functions for signing in and out, and creating, editing and deleting profiles.
+      - User accounts. Forms and handler functions for signing in and out, and
+        creating, editing and deleting profiles.
 
       - API authentication routes and functions.
 
-      - Forms for editing the five different record types. The section is arranged with specialist fields and sub-forms representing repeated groups of fields first, following by the main forms themselves, followed by the route handler. There are also helper functions for ensuring consistency of data-type labels/URLs across the database, and removing duplicate error messages.
+      - Forms for editing the five different record types. The section is
+        arranged with specialist fields and sub-forms representing repeated
+        groups of fields first, following by the main forms themselves, followed
+        by the route handler. There are also helper functions for ensuring
+        consistency of data-type labels/URLs across the database, and removing
+        duplicate error messages.
 
       - API route handling functions for create, update and delete operations.
 
-      - API route handling functions for retrieving records, lists of records and the index of subject terms.
+      - API route handling functions for retrieving records, lists of records
+        and the index of subject terms.
 
   - **Automatic self-updating:** This contains the function that pulls changes
-    from the `master` branch on GitHub whenever commits are pushed to the code repository.
+    from the `master` branch on GitHub whenever commits are pushed to the code
+    repository.
 
-The request-handling functions can be easily distinguished by the `@app.route()` decorator. The syntax for these route decorations can be found in the [Werkzeug] documentation.
+The request-handling functions can be easily distinguished by the `@app.route()`
+decorator. The syntax for these route decorations can be found in the [Werkzeug]
+documentation.
 
 [Werkzeug]: http://werkzeug.pocoo.org/
 
-Regarding naming conventions, class names and WTForms validator functions use `CamelCase` while all other variables and functions use `snake_case`.
+Regarding naming conventions, class names and WTForms validator functions use
+`CamelCase` while all other variables and functions use `snake_case`.
 
 ## Database control: dbctl.py
 
 The structure of this file should be self-explanatory. Sections and subsections
 are marked with underlined comments.
 
-  - **Dependencies:** The library import statements are grouped, with standard libraries first and non-standard ones second. Non-standard libraries should be annotated with a link to their documentation and a hint for how to install them (e.g. via `pip3`).
+  - **Dependencies:** The library import statements are grouped, with standard
+    libraries first and non-standard ones second. Non-standard libraries should
+    be annotated with a link to their documentation and a hint for how to
+    install them (e.g. via `pip3`).
 
-  - **Utility definition:** The first of these is for a class that overrides the default storage used by TinyDB. The issue is that TinyDB uses `ujson` by default if available for its speed, but `ujson` does not write JSON to disk in a consistent order. This making version control of those files highly inefficient, and the diff logs rather noisy. This class definition enforces use of the standard `json` library which can sort keys consistently.
+  - **Utility definition:** The first of these is for a class that overrides the
+    default storage used by TinyDB. The issue is that TinyDB uses `ujson` by
+    default if available for its speed, but `ujson` does not write JSON to disk
+    in a consistent order. This making version control of those files highly
+    inefficient, and the diff logs rather noisy. This class definition enforces
+    use of the standard `json` library which can sort keys consistently.
 
-    The second definition provides a handler for serializing date objects to JSON as ISO formatted strings.
+    The second definition provides a handler for serializing date objects to
+    JSON as ISO formatted strings.
 
-  - **Initializing:** This section contains the global variables used by the script, including the definitions of the command-line argument parser and sub-parsers.
+  - **Initializing:** This section contains the global variables used by the
+    script, including the definitions of the command-line argument parser and
+    sub-parsers.
 
-  - **Operations:** In this section, each of the functions of the script is defined in turn. The names of the main functions start with a capital letter, prefixed by `db`; after the definition the function is associated with the matching subparser. If the function relies on helper functions, these are defined immediately before; the naming convention for helper functions is `snake_case`. Helper functions should also have a docstring (a triple-quoted string at the very start explaining what the function does).
+  - **Operations:** In this section, each of the functions of the script is
+    defined in turn. The names of the main functions start with a capital
+    letter, prefixed by `db`; after the definition the function is associated
+    with the matching subparser. If the function relies on helper functions,
+    these are defined immediately before; the naming convention for helper
+    functions is `snake_case`. Helper functions should also have a docstring (a
+    triple-quoted string at the very start explaining what the function does).
 
-  - **Processing:** This contains the `main` function that runs when the script is executed.
+  - **Processing:** This contains the `main` function that runs when the script
+    is executed.
 
 # Adoption
 
