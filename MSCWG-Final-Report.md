@@ -156,7 +156,7 @@ stories] and arranged into four thematic groups:
   - API functionality
 
 [user stories]: https://goo.gl/wFTwHM
-[^msdwg]: A. Ball, J. Greenberg, E. Jeffery, and R. Koskela, *RDA Metadata
+[^msdwg]: A. Ball, J. Greenberg, K. Jeffery, and R. Koskela, *RDA Metadata
 Standards Directory Working Group: Final Report* (Research Data Alliance, 2016),
 <https://rd-alliance.org/group/metadata-standards-catalog-wg/outcomes/metadata-standards-directory-wg-recommedations.html>
 
