@@ -1230,4 +1230,21 @@ are marked with underlined comments.
 
 # Adoption
 
+MSC has been adopted by RDA as the output from MSCWG and currently is being used
+actively. The API is used to incorporate content from the MSC into the DCC's
+DMPonline tool.
+
 # Sustainability plan
+
+The MSC has been designed deliberately to be easy to use and low maintenance.
+The Digital Curation Centre is the current host and will sustain MSC for 3 years
+during which time its usefulness will be assessed and compared with the costs of
+supporting it.  If MSC proves to be useful and utilised, DCC will continue to
+support it and integrate it with DCC's other related products.
+
+In the case that the MSC is no longer able to be hosted by the DCC, the code
+base will still be developed as required to support the further work of the
+Metadata Interest Group, and an appropriate alternative host will be sought.
+
+The MSC database will be backed up periodically to the GitHub repository to
+prevent data loss.
