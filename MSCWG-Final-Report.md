@@ -549,9 +549,7 @@ for msc:g22 might yield:
 
 ```json
 {
-  "description": "A Web-based service for searching for and visualizing chemical
-    structures. It uses data from the Protein Data Bank that has been
-    transformed to RDF.",
+  "description": "A Web-based service for searching for and visualizing chemical structures. It uses data from the Protein Data Bank that has been transformed to RDF.",
   "identifiers": [
     {
       "id": "msc:g22",
@@ -728,7 +726,8 @@ Example:
 
 ### List subject terms in use
 
-To get a list of all the subject terms currently in use, send a GET request to `https://rdamsc.dcc.ac.uk/api/subject-index`:
+To get a list of all the subject terms currently in use, send a GET request to
+`https://rdamsc.dcc.ac.uk/api/subject-index`:
 
 ```bash
 curl https://rdamsc.dcc.ac.uk/api/subject-index
@@ -1098,9 +1097,15 @@ The remaining files are arranged into folders as follows:
 
 ## Coding conventions
 
-The Catalog is written in Python 3. The two main scripts are `serve.py`, which is the Web application, and `dbctl.py`, which is a command-line database control tool. There is another script, `migrate.py`, which was used to migrate data from the Metadata Standards Directory, but is no longer relevant.
+The Catalog is written in Python 3. The two main scripts are `serve.py`, which
+is the Web application, and `dbctl.py`, which is a command-line database control
+tool. There is another script, `migrate.py`, which was used to migrate data from
+the Metadata Standards Directory, but is no longer relevant.
 
-The Python scripts are formatted according to PEP8 conventions. You can check conformance with these conventions with the [pycodestyle] (formerly `pep8`) tool. Please run it with the default settings regarding which errors and warnings are enabled/disabled and the maximum line length.
+The Python scripts are formatted according to PEP8 conventions. You can check
+conformance with these conventions with the [pycodestyle] (formerly `pep8`)
+tool. Please run it with the default settings regarding which errors and
+warnings are enabled/disabled and the maximum line length.
 
 [pycodestyle]: https://pycodestyle.readthedocs.io/
 
