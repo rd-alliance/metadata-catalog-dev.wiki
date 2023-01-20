@@ -210,7 +210,7 @@ The first step was to devise a data model for the Catalog that could satisfy the
 requirements specification, while also permitting straightforward migration of
 information from the Metadata Standards Directory database and cohering with the
 set of recommended metadata elements being developed by the Metadata Interest
-Group. A summary of the eventual data model is provided in Tables 1 and 2.
+Group. A summary of the eventual data model is provided in Tables 1.1 and 1.2.
 
 |Metadata Scheme|Tool   |Mapping   |Organization|Endorsement|
 |---------------|-------|----------|------------|-----------|
@@ -223,7 +223,7 @@ Group. A summary of the eventual data model is provided in Tables 1 and 2.
 |keywords   |creators   |creators   |           |date issued|
 |samples    |           |           |           |date valid |
 
-: The entities of the MSC data model and their elements. {#tbl:mscdm}
+Table: The entities of the MSC data model and their elements.
 
 
 |Entity         |has...          |Entity         |
@@ -241,7 +241,7 @@ Group. A summary of the eventual data model is provided in Tables 1 and 2.
 |Mapping        |funder          |Organization   |
 |Endorsement    |endorsed scheme |Metadata Scheme|
 
-: Relationships between entities in the MSC data model. {#tbl:mscrel}
+Table: Relationships between entities in the MSC data model.
 
 It was decided to group all versions of the same entity under the same record,
 with the aim of reducing human effort in maintaining the records at the expense
@@ -626,8 +626,8 @@ Supported queries when retrieving a list of **organization** IDs:
     though it can also be used to test if an internal ID is in use.
 
   * `type`: searches for organizations of the given type, drawn from the
-    controlled vocabulary, i.e. `standards body`, `archive`, `professional
-    group` or `coordination group`.
+    controlled vocabulary, i.e. `standards body`, `archive`,
+    `professional group` or `coordination group`.
 
 Supported queries when retrieving a list of **tool** IDs:
 
@@ -638,10 +638,10 @@ Supported queries when retrieving a list of **tool** IDs:
     though it can also be used to test if an internal ID is in use.
 
   * `type`: searches for tools of the given type, drawn from the controlled
-    vocabulary, i.e. `terminal (`*platform*`)`, `graphical (`*platform*`)`, `web
-    service`, or `web application`, where *platform* is one of `Windows`, `Mac
-    OS X`, `Linux`, `BSD`, `cross-platform` or an equivalent term for another
-    platform.
+    vocabulary, i.e. `terminal (`*platform*`)`, `graphical (`*platform*`)`,
+    `web service`, or `web application`, where *platform* is one of `Windows`,
+    `Mac OS X`, `Linux`, `BSD`, `cross-platform` or an equivalent term for
+    another platform.
 
   * `supported_scheme`: searches for tools that support the given scheme,
     expressed as an internal identifier.
@@ -1028,7 +1028,7 @@ One other thing you will probably want to do is switch the debugging feature
 back on (it is switched off in the default configuration). You can do this by
 saving a new file, `instance/keys.cfg`, with the following content:
 
-```
+```python
 DEBUG = True
 ```
 

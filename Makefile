@@ -3,6 +3,7 @@ NAME = MSCWG-Final-Report
 DATE = $(shell date -I)
 
 .PHONY: html pdf docx clean distclean
+.INTERMEDIATE: $(NAME)-tmp.md
 
 all: html pdf
 
@@ -20,7 +21,7 @@ pdf: $(NAME).pdf
 $(NAME).tex: $(NAME).md
 	cp $(NAME).md $(NAME)-tmp.md
 	sed -i 's@https://raw\.githubusercontent\.com/wiki/rd-alliance/metadata-catalog-dev/@@g' $(NAME)-tmp.md
-	pandoc $(NAME)-tmp.md -o $(NAME).tex -s -N --toc --toc-depth=2 -V links-as-notes -V documentclass="memoir" -V classoption="oneside" -V biblio-style="chicago-authordate" -V biblio-title="References" -V header-includes="\usepackage[authordate]{biblatex-chicago}\chapterstyle{ell}\pagestyle{plain}" -V header-includes="\usepackage{graphbox,rdamsdwg}" --biblatex
+	pandoc $(NAME)-tmp.md -o $(NAME).tex -s -N --toc --toc-depth=2 -V links-as-notes -V ragged -V documentclass="memoir" -V classoption="oneside" -V biblio-style="chicago-authordate" -V biblio-title="References" -V header-includes="\usepackage[authordate]{biblatex-chicago}\chapterstyle{ell}\pagestyle{plain}" -V header-includes="\usepackage{graphbox,rdamsdwg}" --biblatex
 	sed -i 's@\\maketitle@\\maketitle\n\\thispagestyle{empty}%\n\\vfill\n\\begin{center}\n\\includegraphics[align=c,height=3cm]{RDA_Logotype_CMYK}\\qquad\\MSDWGLogo\n\\end{center}@' $(NAME).tex
 	sed -i 's@\\tableofcontents@\\newpage\\tableofcontents*@' $(NAME).tex
 
