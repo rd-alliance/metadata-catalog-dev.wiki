@@ -459,7 +459,7 @@ The preferred way of signing in is via the RDA website.
     this case) is your OpenID username. Copy the whole URL.
 
  3. On the Catalog “Sign in” page, paste the URL into the “OpenID URL” box and
-    add `/openid` to the end, e.g.
+    add `/openid` to the end, e.g.,
     `https://rd-alliance.org/users/jane-doe/openid`.
 
  4. Select the “Sign in” button.
@@ -555,13 +555,13 @@ To retrieve a record in JSON, send a GET request to a URL formed from the
 internal MSC ID: replace the initial `msc:` with the URL of the Catalog followed
 by either
 
-  - `/msc/`, in which case you have to specify JSON format in the headers, e.g.
+  - `/msc/`, in which case you have to specify JSON format in the headers, e.g.,
 
     ```bash
     curl -H 'Accept: application/json' https://rdamsc.bath.ac.uk/msc/m13
     ```
 
-  - `/api/`, in which case you get JSON automatically, e.g.
+  - `/api/`, in which case you get JSON automatically, e.g.,
 
     ```bash
     curl https://rdamsc.bath.ac.uk/api/m13
@@ -967,7 +967,7 @@ utility:
   - For Open ID Connect (OAuth) support, you will need [RAuth] (and hence
     [Requests]), and Google's [oauth2client].
 
-  - For API authentication, you will need [Flask-HTTPAuth] and [PassLib]
+  - For API authentication, you will need [Flask-HTTPAuth] and [PassLib].
 
   - For database capability, you will need [TinyDB] v3.6.0+, [tinyrecord],
     and [RDFLib].
@@ -1224,7 +1224,7 @@ are marked with underlined comments.
     be annotated with a link to their documentation and a hint for how to
     install them (e.g., via `pip3`).
 
-  - **Utility definition:** The first of these is for a class that overrides the
+  - **Utility definitions:** The first of these is for a class that overrides the
     default storage used by TinyDB. The issue is that TinyDB uses `ujson` by
     default if available for its speed, but `ujson` does not write JSON to disk
     in a consistent order. This making version control of those files highly
@@ -1253,10 +1253,13 @@ are marked with underlined comments.
 
 The MSC is the continuation of Metadata Standards Directory and DCC Disciplinary
 Metadata Catalogue, so it is anticipated that users and adopters of the earlier
-incarnations will migrate over to the new Catalog in time.
+incarnations will migrate over to the new Catalog in time. The following are
+examples of impact specific to the Catalog:
 
   - MSC has been adopted by RDA as the output from MSCWG and currently is being used
-actively.
+actively. As discussed earlier in the report, it will be used as the data source,
+and possibly the interface, for a tool proposed by the Metadata Interest Group for
+interconverting between arbitrary standards.
 
   - The API is used to incorporate content from the MSC into the DCC's
     [DMPonline tool].
