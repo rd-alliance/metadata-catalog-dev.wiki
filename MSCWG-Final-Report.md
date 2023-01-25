@@ -8,7 +8,6 @@ author:
 
 date: 2019
 
-bibliography: MSCWG-Final-Report.bib
 ---
 
 # Executive summary {-}
